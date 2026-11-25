@@ -1,0 +1,13 @@
+{
+  "siteBase": "https://ayusharyakashyap.github.io/agentcv/",
+  "recruiterOrigins": [
+    "https://ayusharyakashyap.github.io",
+    "https://agentcv-shortlist.netlify.app"
+  ],
+  "candidates": [
+    { "id": "ayush" },
+    { "id": "meera" },
+    { "id": "daniel" }
+  ],
+  "out": "docs"
+}

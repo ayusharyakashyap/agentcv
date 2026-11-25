@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "shortlist_desk"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

@@ -1,0 +1,306 @@
+{
+  "id": "ayush",
+  "name": "Ayush Arya Kashyap",
+  "headline": "AI agents and AI security. Visiting researcher at SUTD, CS at IIIT Bangalore.",
+  "summary": "I build LLM agents that act on real systems, with the guardrails that make them safe to trust: tool calling and MCP, human-in-the-loop checks, and security research on the model files those systems load.",
+  "location": "Singapore until 31 Dec 2026, then India from January 2027",
+  "sample": false,
+  "contactEmail": "ayusharyakashyap7@gmail.com",
+  "links": {
+    "profile": "https://ayusharyakashyap.github.io/ayush-portfolio.github.io/",
+    "github": "https://github.com/ayusharyakashyap",
+    "linkedin": "https://www.linkedin.com/in/ayush-arya-kashyap/",
+    "resume": "https://ayusharyakashyap.github.io/ayush-portfolio.github.io/resume.pdf"
+  },
+  "education": [
+    {
+      "school": "IIIT Bangalore",
+      "degree": "Integrated BTech + MTech, Computer Science and Engineering",
+      "start": "2022",
+      "end": "2027-07"
+    }
+  ],
+  "experience": [
+    {
+      "id": "sutd",
+      "role": "Visiting Researcher",
+      "org": "Singapore University of Technology and Design (SUTD)",
+      "place": "Singapore",
+      "start": "2026-09",
+      "end": "present",
+      "summary": "Research on LLM-guided fuzzing of machine-learning model files, focused on the GGUF format, to find files that are malicious or crash the tools that load them.",
+      "highlights": [
+        "Reproduced and benchmarked ShadowPickle, PickleFuzzer and DynaHug/DynaOrg in Docker.",
+        "Designing semantic-aware mutation and LLM-assisted constraint solving.",
+        "Built reproducible benchmarks for fuzzing and model-security approaches."
+      ],
+      "skills": ["fuzzing", "ai_security", "llms", "research", "docker", "python", "evals"]
+    },
+    {
+      "id": "microsoft",
+      "role": "Cloud Network Engineering Intern",
+      "org": "Microsoft",
+      "place": "Hyderabad",
+      "start": "2026-05",
+      "end": "2026-07",
+      "summary": "Built Rakshak on my own: an AI agent that checks WAN changes before they are deployed. It went into pre-production, and the team is adding features.",
+      "highlights": [
+        "Designed LLM and MCP-based workflows for pre-change validation, risk assessment and post-change verification.",
+        "Built custom MCP tools for telemetry, anomaly detection, baseline comparison, rule-based safety checks and a topology view.",
+        "Built pipelines that summarise logs, telemetry and config changes."
+      ],
+      "skills": ["llm_agents", "mcp", "tool_calling", "llms", "networking", "anomaly_detection", "hitl", "azure", "python"]
+    },
+    {
+      "id": "iiitb-ta",
+      "role": "Teaching Assistant",
+      "org": "IIIT Bangalore",
+      "place": "Bengaluru",
+      "start": "2026-01",
+      "end": "2026-07",
+      "summary": "Teaching Assistant for Visual Recognition (AIM 825). Class representative for Technology, Regulation and Law (DHS 315).",
+      "highlights": [],
+      "skills": ["teaching", "computer_vision", "deep_learning"]
+    },
+    {
+      "id": "ehealth",
+      "role": "Research Intern",
+      "org": "E-Health Research Center, IIIT Bangalore",
+      "place": "Bengaluru",
+      "start": "2025-01",
+      "end": "2026-05",
+      "summary": "Neuroimaging research on the cVEDA cohort (NIMHANS, 1,100+ participants).",
+      "highlights": [
+        "Built multimodal datasets from MRI and behavioural assessments.",
+        "Reduced 10,000+ MRI measurements to interpretable features and predicted outcomes with ElasticNet, Random Forest, XGBoost and Gradient Boosting.",
+        "Modelled trajectories with LinearGAM and GAMLSS."
+      ],
+      "skills": ["ml", "xgboost", "statistics", "healthcare", "research", "python", "pandas"]
+    },
+    {
+      "id": "trimble",
+      "role": "Graduate Technical Intern",
+      "org": "Trimble Inc.",
+      "place": "Chennai",
+      "start": "2025-06",
+      "end": "2025-08",
+      "summary": "Built LedgerScan, an invoice and receipt extraction tool that is in active use, and an LLM agent that tests APIs.",
+      "highlights": [
+        "Built the Trimble Media Coverage Tracker: article parsing, classification and Excel reporting.",
+        "Created an LLM and Playwright agent for API testing.",
+        "Set up GCP pipelines for invoice processing and scraped SketchUp help docs for RAG."
+      ],
+      "skills": ["llms", "llm_agents", "document_ai", "testing", "gcp", "rag", "python", "nlp"]
+    },
+    {
+      "id": "cinque",
+      "role": "Android Development Intern",
+      "org": "CinqueNetwork",
+      "place": "Bengaluru",
+      "start": "2025-01",
+      "end": "2025-12",
+      "summary": "Built UnUKoti Comm, an Android app with a Node.js backend, and moved its backend to AWS.",
+      "highlights": [
+        "Wrote a WebRTC signalling server for video, screen sharing, chat and file transfer.",
+        "Moved the backend to AWS with NGINX, Dockerised MongoDB and Redis, PM2, JWT auth and rate limiting."
+      ],
+      "skills": ["android", "kotlin", "nodejs", "webrtc", "nosql", "aws", "docker", "devops"]
+    },
+    {
+      "id": "mandonna",
+      "role": "Research Intern",
+      "org": "Mandonna Research Consultants",
+      "place": "Delhi",
+      "start": "2025-01",
+      "end": "2025-04",
+      "summary": "Co-authored a paper on militarisation, masculinity and mental health in the Indian Armed Forces.",
+      "highlights": [],
+      "skills": ["research"]
+    },
+    {
+      "id": "escorts",
+      "role": "IT Intern",
+      "org": "Escorts Kubota Finance",
+      "place": "Faridabad",
+      "start": "2024-12",
+      "end": "2025-01",
+      "summary": "Worked on NBFC lending and underwriting workflows, and assessed the iBPS framework, Azure architecture and RBI-mandated controls.",
+      "highlights": [],
+      "skills": ["fintech", "azure"]
+    },
+    {
+      "id": "apollo",
+      "role": "Data Engineering Intern",
+      "org": "Apollo Tyres",
+      "place": "Gurgaon",
+      "start": "2024-05",
+      "end": "2024-07",
+      "summary": "Built event-driven AWS Lambda pipelines from S3 to Redshift using pandas.",
+      "highlights": [
+        "Designed Redshift schemas and handled validation and batch inserts."
+      ],
+      "skills": ["data_engineering", "aws", "sql", "pandas", "python"]
+    },
+    {
+      "id": "moderndata",
+      "role": "Product Design Intern",
+      "org": "The Modern Data Company",
+      "place": "Indore",
+      "start": "2023-07",
+      "end": "2023-08",
+      "summary": "Worked on a product and homepage redesign using Whimsical and Figma.",
+      "highlights": [],
+      "skills": ["product_design"]
+    }
+  ],
+  "projects": [
+    {
+      "id": "graphsentinel",
+      "name": "GraphSentinel",
+      "year": 2026,
+      "context": "Personal project",
+      "summary": "An AI agent that investigates security alerts over a graph database, using read-only tools exposed as an MCP server.",
+      "skills": ["llm_agents", "tool_calling", "mcp", "graph_db", "security", "fastapi", "react", "typescript", "python"],
+      "link": "https://github.com/ayusharyakashyap/GraphSentinel"
+    },
+    {
+      "id": "rakshak",
+      "name": "Rakshak",
+      "year": 2026,
+      "context": "Microsoft internship (internal)",
+      "summary": "The WAN change-checking agent from the Microsoft internship, built end to end by one person: LLM agents, MCP tools and reasoning pipelines.",
+      "outcome": "In pre-production; the team is adding features.",
+      "skills": ["llm_agents", "mcp", "tool_calling", "networking", "hitl"]
+    },
+    {
+      "id": "feedbackfuzz",
+      "name": "FeedbackFuzz",
+      "year": 2026,
+      "context": "Research prototype, built for SUTD selection",
+      "summary": "Builds on HLPFuzz (USENIX Security 2025): classifies LLM errors and gives targeted feedback during LLM-guided fuzzing.",
+      "outcome": "Reported 27.9% fewer attempts.",
+      "skills": ["fuzzing", "llms", "ai_security", "research", "python"],
+      "link": "https://github.com/ayusharyakashyap/FeedbackFuzz"
+    },
+    {
+      "id": "investshield",
+      "name": "InvestShield",
+      "year": 2025,
+      "context": "SEBI National Securities Market Hackathon 2025",
+      "summary": "Detects investment scams across Telegram, WhatsApp and websites, trained on 50,000+ samples. Built solo.",
+      "outcome": "Winner among 120+ teams.",
+      "skills": ["fraud_detection", "ml", "sklearn", "nlp", "fastapi", "react", "docker", "python", "fintech"],
+      "link": "https://github.com/ayusharyakashyap/InvestShield"
+    },
+    {
+      "id": "trust360",
+      "name": "Trust360",
+      "year": 2026,
+      "context": "Bank of Baroda Hackathon 2026",
+      "summary": "Live trust scoring for customers and employees using ML fraud detection and anomaly detection.",
+      "skills": ["fraud_detection", "anomaly_detection", "ml", "react", "typescript", "fintech"],
+      "link": "https://github.com/ayusharyakashyap/bank-of-baroda-psb-hackathon"
+    },
+    {
+      "id": "safeguard",
+      "name": "SafeGuard AI",
+      "year": 2025,
+      "context": "AMD Slingshot",
+      "summary": "An on-device phishing checker with a web app and a browser extension.",
+      "skills": ["fraud_detection", "nlp", "ml", "flask", "react", "browser_extensions", "security"],
+      "link": "https://github.com/ayusharyakashyap/AMD-Slingshot"
+    },
+    {
+      "id": "ledgerscan",
+      "name": "LedgerScan",
+      "year": 2025,
+      "context": "Trimble (in production)",
+      "summary": "Invoice and receipt data extraction with LLMs and document AI on GCP.",
+      "outcome": "In active use at Trimble.",
+      "skills": ["document_ai", "llms", "gcp"]
+    },
+    {
+      "id": "api-test-agent",
+      "name": "Agent-powered API testing",
+      "year": 2025,
+      "context": "Trimble",
+      "summary": "An LLM agent that reads API schemas, then generates and runs Playwright tests.",
+      "skills": ["llm_agents", "testing", "rest_api"]
+    },
+    {
+      "id": "julius-caesar-rag",
+      "name": "Grounded Q&A for Julius Caesar",
+      "year": 2025,
+      "context": "NLP course team project",
+      "summary": "A RAG system that answers questions only from the play, with ChromaDB retrieval, reranking, Gemini and FastAPI.",
+      "skills": ["rag", "vector_db", "nlp", "llms", "fastapi", "python"],
+      "link": "https://github.com/ayusharyakashyap/Julius-Caesar-NLP"
+    },
+    {
+      "id": "news-briefings",
+      "name": "AI-native news briefings",
+      "year": 2026,
+      "context": "ET Hackathon 2026",
+      "summary": "A multi-agent LLM pipeline that writes personalised business news briefings.",
+      "skills": ["llm_agents", "llms", "react", "typescript"],
+      "link": "https://github.com/ayusharyakashyap/ai-native-news-prototype"
+    },
+    {
+      "id": "neusearch",
+      "name": "Neusearch AI",
+      "year": 2025,
+      "context": "Personal project",
+      "summary": "A conversational furniture search assistant using LLMs, semantic search and ChromaDB.",
+      "skills": ["llms", "vector_db", "fastapi", "react", "python"],
+      "link": "https://github.com/ayusharyakashyap/Neusearch-AI"
+    },
+    {
+      "id": "shl-recommender",
+      "name": "SHL assessment recommender",
+      "year": 2025,
+      "context": "Personal project",
+      "summary": "Suggests SHL assessments from job descriptions.",
+      "outcome": "Reported 92% precision@5.",
+      "skills": ["recommenders", "nlp", "streamlit", "python"],
+      "link": "https://github.com/ayusharyakashyap/shl-recommendation-engine"
+    },
+    {
+      "id": "fair-credit",
+      "name": "Fair credit decisions",
+      "year": 2026,
+      "context": "Multi-objective ML course",
+      "summary": "Uses NSGA-II to find credit policies that balance profit, accuracy and fairness.",
+      "skills": ["optimization", "sklearn", "ml", "fintech", "python"],
+      "link": "https://github.com/ayusharyakashyap/moml-project"
+    },
+    {
+      "id": "agentcv",
+      "name": "AgentCV",
+      "year": 2026,
+      "context": "Open Agentic Web Challenge",
+      "summary": "This résumé: an open agentic website that recruiters' agents can call, with deterministic skill matching so the AI cannot overstate anything.",
+      "skills": ["llm_agents", "tool_calling", "javascript", "hitl", "ai_security"]
+    }
+  ],
+  "achievements": [
+    "Winner, SEBI National Securities Market Hackathon 2025 (InvestShield), among 120+ teams",
+    "Built Rakshak solo during the Microsoft internship; it went into pre-production",
+    "National-level champion in skating and in tennis",
+    "District-level player in badminton, cricket and soccer",
+    "Took part in several Olympiads and won some of them",
+    "Participant: Bank of Baroda Hackathon 2026, ET Hackathon 2026, AMD Slingshot"
+  ],
+  "availability": [
+    {
+      "kind": "internship",
+      "from": "2027-01-15",
+      "to": "2027-06-30",
+      "note": "six-month internship period of the degree"
+    },
+    {
+      "kind": "full-time",
+      "from": "2027-07-05",
+      "note": "after graduating on 4 July 2027"
+    }
+  ]
+}

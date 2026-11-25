@@ -1,0 +1,46 @@
+{
+  "id": "daniel",
+  "name": "Daniel Tan (fictional sample)",
+  "headline": "Fictional sample candidate: backend and cloud engineer, Go and Python services on Kubernetes.",
+  "summary": "A made-up profile that shows how AgentCV works for a platform engineer. None of these jobs or projects are real.",
+  "location": "Singapore (fictional)",
+  "sample": true,
+  "contactEmail": "",
+  "links": {},
+  "education": [
+    { "school": "Example University (fictional)", "degree": "BSc, Computer Science", "start": "2018", "end": "2022-05" }
+  ],
+  "experience": [
+    {
+      "id": "platform",
+      "role": "Platform Engineer",
+      "org": "Example Logistics (fictional)",
+      "place": "Singapore",
+      "start": "2022-07",
+      "end": "present",
+      "summary": "Runs Go and Python services on Kubernetes in AWS, with CI/CD and on-call.",
+      "highlights": [
+        "Built a Python data pipeline into PostgreSQL for shipment events.",
+        "Added an LLM step that summarises incident logs for on-call engineers."
+      ],
+      "skills": ["go", "python", "kubernetes", "aws", "docker", "devops", "sql", "data_engineering", "llms"]
+    }
+  ],
+  "projects": [
+    {
+      "id": "infra-bot",
+      "name": "Infra helper bot",
+      "year": 2025,
+      "context": "Internal hackathon (fictional)",
+      "summary": "A Slack bot agent with function calling that answers questions about deployments.",
+      "skills": ["llm_agents", "tool_calling", "python"]
+    }
+  ],
+  "achievements": [
+    "Fictional sample: AWS certification"
+  ],
+  "availability": [
+    { "kind": "full-time", "from": "2027-01-04", "note": "fictional" },
+    { "kind": "internship", "from": "2027-01-04", "to": "2027-03-31", "note": "short contract only (fictional)" }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "id": "meera",
+  "name": "Meera Iyer (fictional sample)",
+  "headline": "Fictional sample candidate: full-stack engineer who ships React front ends and Node.js APIs.",
+  "summary": "A made-up profile that shows how AgentCV works for a web engineer. None of these jobs or projects are real.",
+  "location": "Bengaluru (fictional)",
+  "sample": true,
+  "contactEmail": "",
+  "links": {},
+  "education": [
+    { "school": "Example Institute of Technology (fictional)", "degree": "BTech, Information Technology", "start": "2019", "end": "2023-06" }
+  ],
+  "experience": [
+    {
+      "id": "storefront",
+      "role": "Software Engineer",
+      "org": "Example Retail Co. (fictional)",
+      "place": "Bengaluru",
+      "start": "2023-08",
+      "end": "present",
+      "summary": "Builds the React and TypeScript storefront and the Node.js REST APIs behind it.",
+      "highlights": [
+        "Moved checkout to Next.js and cut page load time.",
+        "Runs end-to-end tests with Playwright in GitHub Actions."
+      ],
+      "skills": ["react", "typescript", "javascript", "nodejs", "rest_api", "testing", "devops", "sql"]
+    },
+    {
+      "id": "intern-dash",
+      "role": "Frontend Intern",
+      "org": "Example Analytics (fictional)",
+      "place": "Remote",
+      "start": "2022-05",
+      "end": "2022-07",
+      "summary": "Built dashboard components in React with charts over a PostgreSQL API.",
+      "highlights": [],
+      "skills": ["react", "javascript", "sql", "product_design"]
+    }
+  ],
+  "projects": [
+    {
+      "id": "chat-support",
+      "name": "Support chat widget",
+      "year": 2025,
+      "context": "Side project (fictional)",
+      "summary": "A help widget that answers from a product FAQ with an LLM and retrieval over a small vector database.",
+      "skills": ["llms", "rag", "vector_db", "react", "nodejs"]
+    },
+    {
+      "id": "a11y-kit",
+      "name": "Accessible form kit",
+      "year": 2024,
+      "context": "Open-source side project (fictional)",
+      "summary": "React form components with screen-reader tests.",
+      "skills": ["react", "typescript", "testing"]
+    }
+  ],
+  "achievements": [
+    "Fictional sample: speaker at a local React meetup"
+  ],
+  "availability": [
+    { "kind": "full-time", "from": "2027-03-01", "note": "after a two-month notice period (fictional)" }
+  ]
+}

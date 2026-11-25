@@ -1,0 +1,81 @@
+{
+  "brand": "Daniel Tan (fictional sample) · AgentCV",
+  "networks": [
+    {
+      "name": "agentcv",
+      "front_man": "cv_guide",
+      "hocon": "./agentcv.network.json",
+      "description": "Ask about Daniel Tan (fictional sample)'s experience, projects, skills and availability, check fit for a role with evidence links, or start an interview request.",
+      "tags": [
+        "agentified-website",
+        "agentcv"
+      ],
+      "sample_queries": [
+        "What has Daniel built with AI agents and MCP? Give links.",
+        "Check Daniel's fit for an AI Engineer Intern role that needs Python, LLM agents, MCP, FastAPI and Kubernetes.",
+        "Is Daniel available for an internship from 1 February 2027 to 30 June 2027?",
+        "I'd like to request an interview with Daniel for an AI Security Research Intern role.",
+        "What salary does Daniel expect?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+    "mock": false,
+    "byok_router": "https://generativelanguage.googleapis.com/v1beta/openai"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls no other site. Shares its profile, fit check and availability reads with every site, and the interview request with the recruiter sites in agentcv.config.json."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "agentcv",
+    "front_man": "cv_guide",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0d5c63"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "agentcv",
+        "front_man": "cv_guide",
+        "aliases": [
+          "agentcv",
+          "cv_guide"
+        ],
+        "url": "agentcv"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_profile",
+      "match_role",
+      "check_availability",
+      "open_interview_request",
+      "request_interview"
+    ]
+  }
+}

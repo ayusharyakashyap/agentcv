@@ -1,0 +1,4 @@
+.local-site/
+tests/.logs/
+tests/.shots/
+node_modules/

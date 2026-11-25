@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "agentcv",
+      "front_man": "cv_guide",
+      "aliases": [
+        "agentcv",
+        "cv_guide"
+      ],
+      "url": "agentcv"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

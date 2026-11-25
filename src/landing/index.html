@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AgentCV · résumés that recruiters' agents can call</title>
+    <meta name="description" content="AgentCV turns a résumé into an open agentic website: recruiters' agents ask it for evidence, matching runs in code so the AI cannot overstate anything, and contact always goes through the candidate's own page.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="./">Agent<span>CV</span></a>
+      <nav aria-label="Sections">
+        <a href="#try">Try it</a>
+        <a href="#how">How it works</a>
+        <a href="#spec">Spec</a>
+        <a href="#own">Make your own</a>
+        <a href="https://github.com/ayusharyakashyap/agentcv">GitHub</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <p class="eyebrow">Open Agentic Web Challenge</p>
+        <h1>Your résumé, as an agent<br>that can't exaggerate.</h1>
+        <p class="headline">Hiring is turning into agents talking to agents. AgentCV makes a résumé an open agentic website: a recruiter's assistant asks it for evidence, it answers only from the candidate's own data, and every claim comes with a link.</p>
+        <p class="row"><a class="button" href="./ayush/">See a live AgentCV</a> <a class="button secondary" href="./shortlist/">Open the recruiter desk</a></p>
+      </section>
+
+      <section id="try">
+        <h2>Try it</h2>
+        <div class="grid">
+<!--CANDIDATES-->
+          <a class="card person" href="./shortlist/">
+            <p class="card-kicker">Recruiter side</p>
+            <h3>Shortlist desk</h3>
+            <p class="small muted">Paste a job post; the assistant asks every AgentCV and checks each answer.</p>
+          </a>
+        </div>
+        <p class="muted small">No AI key? "Check fit" on a résumé and "Compare without AI" on the desk run entirely in page code. For the assistants, a free Google AI Studio key or Connect with OpenRouter works.</p>
+      </section>
+
+      <section id="how">
+        <h2>How it works</h2>
+        <div class="flow">
+          <div class="card">
+            <h3>1. The candidate publishes</h3>
+            <p>One <code>cv.json</code> becomes a site with a two-agent network (a guide and a fit checker), an <code>agent-manifest.json</code> and an action bridge. Hosting is free and static.</p>
+          </div>
+          <div class="card">
+            <h3>2. A recruiter's agent asks</h3>
+            <p>After a consent card, the recruiter's browser runs the candidate's network on the recruiter's own key. It reads the résumé through the candidate's bridge, in a frame on the candidate's origin.</p>
+          </div>
+          <div class="card">
+            <h3>3. Code keeps it honest</h3>
+            <p>Skill matching is deterministic code that returns evidence or "not found". The recruiter's page re-runs it on the published data and flags any answer that differs.</p>
+          </div>
+        </div>
+        <ul class="bullets">
+          <li><strong>Contact goes through the candidate's own page.</strong> An interview request opens a window on the candidate's site, where the recruiter types their own details. Agents never handle names or emails.</li>
+          <li><strong>"Not found" is not "can't".</strong> The agents are told to never turn a gap into a weakness, rank people or add praise.</li>
+          <li><strong>Reads are open, writes are chosen.</strong> Profile, fit and availability are shared with every agentic site; interview requests only with recruiter sites the candidate lists.</li>
+        </ul>
+      </section>
+
+      <section id="spec" class="panel">
+        <h2>Open agentic web, Profile 0.2</h2>
+        <table class="spec-table">
+          <tbody>
+            <tr><td>Two-agent network, manifest and links.json from a static HTTPS host</td><td>Each AgentCV: <code>cv_guide</code> + <code>fit_checker</code>, built and checked with the repository's own <code>build_network.mjs</code></td></tr>
+            <tr><td>Default router and model; bring your own key</td><td>Gemini Flash on Google AI Studio's free tier by default; any provider in ⚙ AI model settings</td></tr>
+            <tr><td>Internal agent plus a grounded capability</td><td><code>fit_checker</code> and registered local actions (<code>match_role</code>, <code>check_availability</code>, ...)</td></tr>
+            <tr><td>Load an exact named network from a second origin, after approval</td><td>Shortlist runs each candidate's <code>agentcv</code> network after a consent card</td></tr>
+            <tr><td>Peer never gets the user's key or changes the router</td><td>Candidate networks run on the recruiter's router; the key stays in the recruiter's browser</td></tr>
+            <tr><td>Private context deny-by-default</td><td>No sly_data passes to peers; contact details are typed only in the candidate's window</td></tr>
+            <tr><td>Writes confirmed by the runtime, not the model</td><td>The interview request opens in the candidate's window, with Cancel</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="own">
+        <h2>Make your own AgentCV</h2>
+        <ol class="steps">
+          <li>Fork <a href="https://github.com/ayusharyakashyap/agentcv">the repository</a> and copy <code>candidates/ayush/cv.json</code> to <code>candidates/&lt;you&gt;/cv.json</code>.</li>
+          <li>Fill in your jobs and projects, tagging each with skill ids from <code>src/shared/skills.js</code>. Keep your phone number out: everything is public.</li>
+          <li>Set your GitHub Pages address in <code>agentcv.config.json</code> and run <code>node tools/build.mjs</code>.</li>
+          <li>Push, turn on GitHub Pages for the <code>docs/</code> folder, and share your network URL with any agentic site.</li>
+        </ol>
+      </section>
+    </main>
+    <footer class="footer">
+      <p>AgentCV by Ayush Arya Kashyap. Runs on the open agentic web browser runtime from <a href="https://github.com/cognizant-ai-labs/agentic-web">cognizant-ai-labs/agentic-web</a> (Apache 2.0).</p>
+    </footer>
+  </body>
+</html>

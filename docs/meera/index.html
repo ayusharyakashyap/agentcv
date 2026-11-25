@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Meera Iyer (fictional sample) · AgentCV</title>
+    <meta name="description" content="Meera Iyer (fictional sample): an agentic résumé. Recruiters and their AI agents can ask it about experience, skills and availability, with evidence links for every claim.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <!-- Lets other agent sites find this résumé's agent network (Open Agentic Web, Profile 0.2). -->
+    <link rel="alternate" type="application/json" href="agent-manifest.json" title="Agent manifest">
+    <script type="module" src="js/cv-page.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="topbar">
+      <a class="brand" href="../">Agent<span>CV</span></a>
+      <nav aria-label="Sections">
+        <a href="#fit">Check fit</a>
+        <a href="#assistant">Ask the agent</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#for-agents">For agents</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section id="hero" class="hero" aria-labelledby="candidate-name">
+        <p class="eyebrow">AgentCV</p>
+        <h1 id="candidate-name">Meera Iyer (fictional sample)</h1>
+        <p class="headline">Loading the résumé…</p>
+      </section>
+
+      <section class="availability band" aria-labelledby="availability-heading">
+        <h2 id="availability-heading">Availability</h2>
+        <ul id="availability-list" class="inline-list"></ul>
+      </section>
+
+      <div class="duo">
+        <section id="fit" class="panel" aria-labelledby="fit-heading">
+          <h2 id="fit-heading">Check fit for a role</h2>
+          <p class="lede">Paste a job post. The match runs in this page's code, no AI and no key needed, and shows evidence for each skill.</p>
+          <form id="fit-form">
+            <label for="fit-role">Role</label>
+            <input id="fit-role" name="role" maxlength="120" placeholder="AI Engineer Intern" autocomplete="off">
+            <label for="fit-job">Job post or skills</label>
+            <textarea id="fit-job" name="jobText" rows="6" maxlength="6000" placeholder="Paste the job description, or list skills such as Python, MCP, React" required></textarea>
+            <div class="row">
+              <button type="submit">Check fit</button>
+              <button type="button" id="fit-example" class="secondary">Try an example</button>
+            </div>
+          </form>
+          <div id="fit-result" class="fit-result" aria-live="polite" hidden></div>
+        </section>
+
+        <section id="assistant" class="assistant panel" aria-labelledby="assistant-heading">
+          <h2 id="assistant-heading">Ask Meera's agent</h2>
+          <p class="lede">Ask about experience, projects, skills or dates, or start an interview request. Every answer comes from this résumé, with links.</p>
+          <p class="assistant-note">Your messages and this résumé's data go to the AI provider you choose in the settings below. Free options: a Google AI Studio key, or Connect with OpenRouter.</p>
+          <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+          <div id="agent-app">
+            <div data-ns-slot="header"></div>
+            <div class="assistant-panels">
+              <div data-ns-slot="chat"></div>
+              <div data-ns-slot="agents"></div>
+            </div>
+            <div data-ns-slot="settings"></div>
+          </div>
+        </section>
+      </div>
+
+      <section id="experience" aria-labelledby="experience-heading">
+        <h2 id="experience-heading">Experience</h2>
+        <ol id="experience-list" class="timeline"></ol>
+      </section>
+
+      <section id="projects" aria-labelledby="projects-heading">
+        <h2 id="projects-heading">Projects</h2>
+        <div id="project-grid" class="grid"></div>
+      </section>
+
+      <section id="achievements" aria-labelledby="achievements-heading">
+        <h2 id="achievements-heading">Achievements</h2>
+        <ul id="achievement-list" class="bullets"></ul>
+      </section>
+
+      <section id="interview" class="panel" aria-labelledby="interview-heading">
+        <h2 id="interview-heading">Request an interview</h2>
+        <p id="interview-note" class="lede">Nothing is sent from this page: your own email app opens with the message drafted, and you press Send.</p>
+        <form id="interview-form" novalidate>
+          <div class="fields">
+            <div class="field">
+              <label for="interview-role">Role</label>
+              <input id="interview-role" name="role" maxlength="120" required aria-describedby="interview-role-error">
+              <p id="interview-role-error" class="field-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="interview-start">Proposed start (optional)</label>
+              <input id="interview-start" name="start" type="date" aria-describedby="interview-start-error">
+              <p id="interview-start-error" class="field-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="interview-recruiterName">Your name</label>
+              <input id="interview-recruiterName" name="recruiterName" maxlength="80" autocomplete="name" required aria-describedby="interview-recruiterName-error">
+              <p id="interview-recruiterName-error" class="field-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="interview-company">Company (optional)</label>
+              <input id="interview-company" name="company" maxlength="80" autocomplete="organization" aria-describedby="interview-company-error">
+              <p id="interview-company-error" class="field-error" hidden></p>
+            </div>
+            <div class="field wide">
+              <label for="interview-recruiterEmail">Your email</label>
+              <input id="interview-recruiterEmail" name="recruiterEmail" type="email" maxlength="120" autocomplete="email" required aria-describedby="interview-recruiterEmail-error">
+              <p id="interview-recruiterEmail-error" class="field-error" hidden></p>
+            </div>
+            <div class="field wide">
+              <label for="interview-message">Message (optional)</label>
+              <textarea id="interview-message" name="message" rows="3" maxlength="1000" aria-describedby="interview-message-error"></textarea>
+              <p id="interview-message-error" class="field-error" hidden></p>
+            </div>
+          </div>
+          <button type="submit">Draft the email</button>
+        </form>
+        <div id="interview-done" class="done" aria-live="polite" hidden></div>
+      </section>
+
+      <section id="for-agents" class="panel agents-box" aria-labelledby="for-agents-heading">
+        <h2 id="for-agents-heading">For recruiter agents</h2>
+        <p>This résumé is an <a href="https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md" target="_blank" rel="noopener noreferrer">open agentic website</a>. Any agentic site can run its agent network in its own visitor's browser, after that visitor agrees on a consent card.</p>
+        <p class="network"><span>Network URL</span> <code id="network-url"></code> <button type="button" id="copy-network-url" class="secondary small">Copy</button></p>
+        <div class="cols">
+          <div>
+            <h3>What a calling agent gets</h3>
+            <ul class="bullets">
+              <li><strong>Profile, fit check and availability</strong>, shared with every site. They return only what this public page shows.</li>
+              <li><strong>Interview request</strong>, only for <span id="interview-callers"></span>. It opens a window on this site, where the recruiter types their own details.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>What it never does</h3>
+            <ul class="bullets">
+              <li>Claim a skill, job, result or date the résumé does not show. Matching is code, not the model.</li>
+              <li>Give out an email or phone number to an agent.</li>
+              <li>Rank the candidate against anyone, or turn "not found" into "cannot".</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>AgentCV, built for the <a href="https://worldwideagenticweb.org/" target="_blank" rel="noopener noreferrer">Open Agentic Web Challenge</a>. Runs on the open agentic web browser runtime (Apache 2.0). <a href="../">Make your own AgentCV</a>.</p>
+    </footer>
+  </body>
+</html>
