@@ -158,7 +158,7 @@ export class CvPage {
     ].filter(Boolean);
     hero.replaceChildren(...[
       cv.sample ? h("p.sample-badge", { text: "Fictional sample candidate, for demonstration" }) : null,
-      h("p.eyebrow", { text: "AgentCV · a résumé that agents can call" }),
+      h("p.eyebrow", { text: "AgentCV · a résumé you can talk to" }),
       h("h1", { id: "candidate-name", text: cv.name }),
       h("p.headline", { text: cv.headline }),
       cv.summary ? h("p.summary", { text: cv.summary }) : null,

@@ -25,9 +25,18 @@
 
     <main id="main">
       <section class="hero" aria-labelledby="desk-title">
-        <p class="eyebrow">Recruiter desk · open agentic web</p>
+        <p class="eyebrow">Shortlist · free recruiter desk</p>
         <h1 id="desk-title">Ask the résumés, not a pile of PDFs.</h1>
-        <p class="headline">Paste a job post. The assistant asks each candidate's own AgentCV for evidence, after you agree on a card, and this page checks every answer against the candidate's published data.</p>
+        <p class="headline">Paste a job post and see every candidate side by side: which skills each one has, with proof, and who is available when. Every answer is checked against the candidate's own published résumé.</p>
+      </section>
+
+      <section class="start-here panel" aria-labelledby="start-heading">
+        <h2 id="start-heading">New here? Try it in three clicks</h2>
+        <ol class="start-steps">
+          <li><a href="#job"><strong>Click "Use an example post"</strong></a><span>Or paste your own job post and press "Save job post".</span></li>
+          <li><a href="#board"><strong>Click "Compare without AI"</strong></a><span>Every candidate is compared side by side, with no setup.</span></li>
+          <li><a href="#assistant"><strong>Optional: ask the assistant</strong></a><span>Connect a free AI once (Connect with OpenRouter), then say "Check all the candidates". It asks each candidate's own résumé assistant, after you approve each one.</span></li>
+        </ol>
       </section>
 
       <section id="job" class="panel" aria-labelledby="job-heading">
@@ -70,7 +79,7 @@
 
       <section id="pool" aria-labelledby="pool-heading">
         <h2 id="pool-heading">2. Candidates</h2>
-        <p class="lede">Each candidate publishes an AgentCV: their own agent network on their own site. The assistant runs it in this browser, on your AI key, after a consent card. You can also open each résumé yourself.</p>
+        <p class="lede">Each candidate has their own AgentCV page. Open any of them to read the full résumé. Meera and Daniel are made-up samples.</p>
         <div id="pool-list" class="grid"></div>
       </section>
 
@@ -79,7 +88,7 @@
           <h2 id="board-heading">3. Shortlist board</h2>
           <button type="button" id="quick-compare" class="secondary">Compare without AI</button>
         </div>
-        <p class="lede">Rows come from the assistant (what each AgentCV answered) or from "Compare without AI" (this page's own matcher). Every row is checked against the candidate's published cv.json.</p>
+        <p class="lede">Press "Compare without AI" for an instant comparison, or ask the assistant below. "✓ Verified" means the row matches the candidate's published résumé; "⚠ Differs" flags an answer that doesn't.</p>
         <div class="table-wrap">
           <table id="board-table">
             <thead>
@@ -100,8 +109,10 @@
 
       <section id="assistant" class="assistant panel" aria-labelledby="assistant-heading">
         <h2 id="assistant-heading">Ask the Shortlist assistant</h2>
-        <p class="lede">Try: "Check all three candidates against this job post and fill the board." Each candidate's AgentCV answers only from its own résumé.</p>
-        <p class="assistant-note">Your messages, the job post, and what the candidates' networks return go to the AI provider you choose below. Free options: a Google AI Studio key, or Connect with OpenRouter.</p>
+        <p class="lede">Try: "Check all the candidates against the job post and fill the board." A card asks your permission before each candidate's résumé is contacted: press Allow.</p>
+        <div class="setup-help">
+          <strong>First time? One-time free setup:</strong> open <em>AI model settings</em> below and click <em>Connect with OpenRouter</em> (free), or paste a free key from <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio</a>. Your key stays in your browser, and your messages and the job post go only to the provider you choose.
+        </div>
         <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
         <div id="agent-app">
           <div data-ns-slot="header"></div>
@@ -115,7 +126,7 @@
     </main>
 
     <footer class="footer">
-      <p>Shortlist is part of AgentCV, built for the <a href="https://worldwideagenticweb.org/" target="_blank" rel="noopener noreferrer">Open Agentic Web Challenge</a>. Candidates marked "fictional sample" are made up for the demo.</p>
+      <p><a href="../">AgentCV</a> · free and <a href="https://github.com/ayusharyakashyap/agentcv" target="_blank" rel="noopener noreferrer">open source</a> · <a href="../#faq">Questions</a>. Candidates marked "fictional sample" are made up.</p>
     </footer>
   </body>
 </html>

@@ -31,7 +31,7 @@
       "id": "infra-bot",
       "name": "Infra helper bot",
       "year": 2025,
-      "context": "Internal hackathon (fictional)",
+      "context": "Internal project (fictional)",
       "summary": "A Slack bot agent with function calling that answers questions about deployments.",
       "skills": ["llm_agents", "tool_calling", "python"]
     }

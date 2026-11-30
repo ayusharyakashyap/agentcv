@@ -277,8 +277,8 @@
       "id": "agentcv",
       "name": "AgentCV",
       "year": 2026,
-      "context": "Open Agentic Web Challenge",
-      "summary": "This résumé: an open agentic website that recruiters' agents can call, with deterministic skill matching so the AI cannot overstate anything.",
+      "context": "Personal project, open source",
+      "summary": "This résumé: a website that recruiters and their AI assistants can talk to, with skill matching done in code so the AI cannot overstate anything.",
       "skills": ["llm_agents", "tool_calling", "javascript", "hitl", "ai_security"]
     }
   ],

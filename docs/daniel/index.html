@@ -21,7 +21,7 @@
         <a href="#assistant">Ask the agent</a>
         <a href="#experience">Experience</a>
         <a href="#projects">Projects</a>
-        <a href="#for-agents">For agents</a>
+        <a href="#interview">Contact</a>
       </nav>
     </header>
 
@@ -32,6 +32,15 @@
         <p class="headline">Loading the résumé…</p>
       </section>
 
+      <section class="start-here panel" aria-labelledby="start-heading">
+        <h2 id="start-heading">New here? Three ways to use this page</h2>
+        <ol class="start-steps">
+          <li><a href="#fit"><strong>Check fit for a role</strong></a><span>Paste a job post and see which skills match, with proof. No setup needed.</span></li>
+          <li><a href="#assistant"><strong>Ask the AI assistant</strong></a><span>Ask anything about Daniel's work. One-time free setup: click "Connect with OpenRouter" in the AI settings.</span></li>
+          <li><a href="#interview"><strong>Request an interview</strong></a><span>Your email app opens with a drafted message. Nothing is sent until you press Send.</span></li>
+        </ol>
+      </section>
+
       <section class="availability band" aria-labelledby="availability-heading">
         <h2 id="availability-heading">Availability</h2>
         <ul id="availability-list" class="inline-list"></ul>
@@ -40,7 +49,7 @@
       <div class="duo">
         <section id="fit" class="panel" aria-labelledby="fit-heading">
           <h2 id="fit-heading">Check fit for a role</h2>
-          <p class="lede">Paste a job post. The match runs in this page's code, no AI and no key needed, and shows evidence for each skill.</p>
+          <p class="lede">Paste a job post, or just a list of skills, and press "Check fit". No AI or setup needed: the match is done by plain code and shows proof for every skill. Not sure what to paste? Press "Try an example".</p>
           <form id="fit-form">
             <label for="fit-role">Role</label>
             <input id="fit-role" name="role" maxlength="120" placeholder="AI Engineer Intern" autocomplete="off">
@@ -56,8 +65,10 @@
 
         <section id="assistant" class="assistant panel" aria-labelledby="assistant-heading">
           <h2 id="assistant-heading">Ask Daniel's agent</h2>
-          <p class="lede">Ask about experience, projects, skills or dates, or start an interview request. Every answer comes from this résumé, with links.</p>
-          <p class="assistant-note">Your messages and this résumé's data go to the AI provider you choose in the settings below. Free options: a Google AI Studio key, or Connect with OpenRouter.</p>
+          <p class="lede">Ask in plain English, for example "What has Daniel built with AI agents?" or "Is Daniel free for an internship from February?". Every answer comes from this résumé, with links.</p>
+          <div class="setup-help">
+            <strong>First time? One-time free setup:</strong> open <em>AI model settings</em> below and click <em>Connect with OpenRouter</em> (free, sign in with Google or GitHub), or paste a free key from <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio</a>. Your key stays in your browser, and your messages go only to the provider you choose.
+          </div>
           <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
           <div id="agent-app">
             <div data-ns-slot="header"></div>
@@ -127,7 +138,7 @@
       </section>
 
       <section id="for-agents" class="panel agents-box" aria-labelledby="for-agents-heading">
-        <h2 id="for-agents-heading">For recruiter agents</h2>
+        <h2 id="for-agents-heading">For developers and AI agents</h2>
         <p>This résumé is an <a href="https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md" target="_blank" rel="noopener noreferrer">open agentic website</a>. Any agentic site can run its agent network in its own visitor's browser, after that visitor agrees on a consent card.</p>
         <p class="network"><span>Network URL</span> <code id="network-url"></code> <button type="button" id="copy-network-url" class="secondary small">Copy</button></p>
         <div class="cols">
@@ -151,7 +162,7 @@
     </main>
 
     <footer class="footer">
-      <p>AgentCV, built for the <a href="https://worldwideagenticweb.org/" target="_blank" rel="noopener noreferrer">Open Agentic Web Challenge</a>. Runs on the open agentic web browser runtime (Apache 2.0). <a href="../">Make your own AgentCV</a>.</p>
+      <p><a href="../">AgentCV</a> · free and <a href="https://github.com/ayusharyakashyap/agentcv" target="_blank" rel="noopener noreferrer">open source</a> · <a href="../#faq">Questions</a> · <a href="../#developers">Make your own</a></p>
     </footer>
   </body>
 </html>
