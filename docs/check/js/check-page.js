@@ -4,6 +4,7 @@
 //
 // site-actions.js wraps these same methods for the assistant.
 import { checkResume, parseResume, stripContacts, RESUME_LIMIT } from "../lib/resume-text.js";
+import { ResumeFile } from "./resume-file.js";
 
 const EXAMPLE_RESUME = `Alex Rivera (example)
 Bengaluru · alex@example.com
@@ -204,6 +205,27 @@ export class CheckPage {
       this.updateCount();
     });
     document.querySelector("#make-link").addEventListener("click", () => this.makeLink());
+    const fileInput = document.querySelector("#resume-file");
+    fileInput.addEventListener("change", () => {
+      if (fileInput.files[0]) this.loadFile(fileInput.files[0]);
+      fileInput.value = "";
+    });
+    const box = form.elements.resume;
+    box.addEventListener("dragover", (event) => {
+      if ([...event.dataTransfer.types].includes("Files")) {
+        event.preventDefault();
+        box.classList.add("drop-on");
+      }
+    });
+    box.addEventListener("dragleave", () => box.classList.remove("drop-on"));
+    box.addEventListener("drop", (event) => {
+      box.classList.remove("drop-on");
+      const file = event.dataTransfer.files[0];
+      if (file) {
+        event.preventDefault();
+        this.loadFile(file);
+      }
+    });
     document.querySelector("#copy-link").addEventListener("click", async () => {
       const input = document.querySelector("#share-url");
       const button = document.querySelector("#copy-link");
@@ -216,6 +238,32 @@ export class CheckPage {
       }
       setTimeout(() => { button.textContent = "Copy"; }, 2000);
     });
+  }
+
+  /**
+   * Read an uploaded or dropped résumé file into the text box.
+   */
+  async loadFile(file) {
+    const status = document.querySelector("#file-status");
+    status.hidden = false;
+    status.classList.remove("error");
+    status.textContent = `Reading ${file.name}…`;
+    try {
+      const result = await ResumeFile.read(file);
+      const text = result.text.slice(0, RESUME_LIMIT);
+      this.form.elements.resume.value = text;
+      this.shared = false;
+      document.querySelector("#shared-banner").hidden = true;
+      this.version += 1;
+      this.updateCount();
+      const pages = result.kind === "pdf"
+        ? ` (${result.pages} page${result.pages === 1 ? "" : "s"}${result.totalPages > result.pages ? `, first ${result.pages} of ${result.totalPages}` : ""})`
+        : "";
+      status.textContent = `Read ${file.name}${pages}. Glance over the text below and fix anything that came out jumbled, then press Check.${result.text.length > RESUME_LIMIT ? " It was long, so only the start was kept." : ""}`;
+    } catch (error) {
+      status.classList.add("error");
+      status.textContent = error.message;
+    }
   }
 
   async makeLink() {

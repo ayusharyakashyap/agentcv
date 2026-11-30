@@ -357,3 +357,11 @@ details.spec summary { cursor: pointer; font-weight: 600; color: var(--accent); 
 .row.tight { margin-top: 4px; flex-wrap: nowrap; }
 .row.tight input { flex: 1; font-family: var(--mono); font-size: .85rem; }
 @media (max-width: 860px) { .two, .result-cols { grid-template-columns: 1fr; } }
+.upload-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 4px 0 8px; position: relative; }
+.file-input { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+.upload-btn { margin: 0; display: inline-block; cursor: pointer; font: 600 0.92rem var(--sans); border-radius: 10px; padding: 9px 16px; background: var(--accent); color: #fff; }
+.upload-btn:hover { background: #0a4a50; }
+.file-input:focus-visible + .upload-btn { outline: 3px solid #7cc4c8; outline-offset: 2px; }
+#file-status { margin: 0 0 8px; color: var(--ink-2); }
+#file-status.error { color: #a1260d; }
+textarea.drop-on { outline: 3px dashed var(--accent); background: var(--accent-soft); }

@@ -291,6 +291,35 @@ def run(browser):
     check("the résumé never reached the server (fragment not sent)", not any("Alex" in r.get("path", "") or "r=" in r.get("path", "") for r in reqs))
     ctx.close()
 
+    print("5c. Résumé upload: PDF, Word, scanned PDF")
+    ctx = browser.new_context(viewport={"width": 1280, "height": 1000})
+    page = ctx.new_page()
+    errors = []
+    collect_errors(page, errors)
+    page.goto(f"{CANDIDATE}/check/")
+    fixtures = ROOT / "tests/fixtures"
+    page.set_input_files("#resume-file", str(fixtures / "resume.pdf"))
+    page.wait_for_function("document.querySelector('#file-status').textContent.startsWith('Read ')", timeout=20000)
+    text = page.input_value("#resume-text")
+    check("PDF upload fills the résumé text, line by line", "Built Spark and Airflow pipelines" in text and "\nPROJECTS\n" in text, text[:300])
+    page.fill("#job-text", "Data engineer: Python, Spark, Airflow, Kubernetes, AWS, Tableau dashboards")
+    page.click("#check-form button[type=submit]")
+    page.wait_for_selector("#result .coverage")
+    res = page.inner_text("#result")
+    check("check runs on the uploaded PDF", "Spark" in res and "AWS" in res.split("Not mentioned")[1], res[:300])
+    page.locator("#check").screenshot(path=str(SHOTS / "20-pdf-upload.png"))
+    page.set_input_files("#resume-file", str(fixtures / "resume.docx"))
+    page.wait_for_function("document.querySelector('#file-status').textContent.includes('resume.docx')", timeout=20000)
+    check("Word upload fills the résumé text", "Fraud alerts" in page.input_value("#resume-text") and "EXPERIENCE" in page.input_value("#resume-text"))
+    page.set_input_files("#resume-file", str(fixtures / "scanned.pdf"))
+    page.wait_for_function("document.querySelector('#file-status').classList.contains('error')", timeout=20000)
+    check("scanned PDF gets a helpful message", "scanned" in page.inner_text("#file-status"), page.inner_text("#file-status"))
+    reqs = [json.loads(l) for l in (LOGS / "candidate-requests.jsonl").read_text().splitlines()]
+    check("uploaded files never reach the server", not any(r["method"] != "GET" for r in reqs))
+    real = [e for e in errors if "favicon" not in e and "404" not in e]
+    check("no console errors during uploads", not real, "; ".join(real)[:300])
+    ctx.close()
+
     print("6. Security checks from server and LLM logs")
     llm = [json.loads(l) for l in (LOGS / "llm-calls.jsonl").read_text().splitlines()]
     peer_calls = [c for c in llm if c["agent"] in ("cv_guide", "fit_checker") and c["origin"] == DESK]

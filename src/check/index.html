@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Check a résumé against any job post · AgentCV</title>
-    <meta name="description" content="Paste a résumé and a job post: see which skills are shown, only listed, or missing, with the exact line as proof. Free, private, runs in your browser.">
+    <meta name="description" content="Upload a résumé (PDF or Word) and paste a job post: see which skills are shown, only listed, or missing, with the exact line as proof. Free, private, runs in your browser.">
     <meta name="referrer" content="no-referrer">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="styles.css">
@@ -36,7 +36,7 @@
       <section class="start-here panel" aria-labelledby="start-heading">
         <h2 id="start-heading">How to use it</h2>
         <ol class="start-steps">
-          <li><a href="#check"><strong>Paste a résumé and a job post</strong></a><span>Copy the text from a PDF or Word file. Or press "Try an example".</span></li>
+          <li><a href="#check"><strong>Add a résumé and a job post</strong></a><span>Upload a PDF or Word file, or paste the text. Or press "Try an example".</span></li>
           <li><a href="#result"><strong>Press "Check"</strong></a><span>Each skill gets the résumé line that proves it, plus honest tips.</span></li>
           <li><a href="#share"><strong>Share or ask</strong></a><span>Make a link for a recruiter, or ask the AI assistant questions about the résumé.</span></li>
         </ol>
@@ -48,8 +48,14 @@
         <form id="check-form">
           <div class="two">
             <div class="field">
-              <label for="resume-text">Résumé text</label>
-              <textarea id="resume-text" name="resume" rows="14" maxlength="15000" placeholder="Paste the whole résumé here (select all in the PDF, copy, paste)" required></textarea>
+              <label for="resume-text">Résumé</label>
+              <div class="upload-row">
+                <input id="resume-file" class="file-input" type="file" accept=".pdf,.docx,.txt,.md,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain">
+                <label for="resume-file" class="upload-btn">Upload PDF or Word file</label>
+                <span class="small muted">or paste the text below. The file is read in your browser, never uploaded.</span>
+              </div>
+              <p id="file-status" class="small" role="status" hidden></p>
+              <textarea id="resume-text" name="resume" rows="14" maxlength="15000" placeholder="Upload a file above, drop it here, or paste the résumé text" required></textarea>
               <p class="small muted" id="resume-count"></p>
             </div>
             <div class="field">

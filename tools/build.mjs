@@ -281,6 +281,8 @@ async function buildCheck(config, outRoot) {
   const out = path.join(outRoot, "check");
   await copyTree(path.join(ROOT, "src/check"), out, {});
   await commonFiles(out, CHECK_NETWORK);
+  // Mozilla PDF.js (Apache 2.0), so PDFs are read in the visitor's browser.
+  await cp(path.join(ROOT, "vendor/pdfjs"), path.join(out, "vendor/pdfjs"), { recursive: true });
   const queries = [
     "How well does this résumé fit the job post? Cite the lines.",
     "What has this person built with Python?",

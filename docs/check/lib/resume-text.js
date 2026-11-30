@@ -32,7 +32,10 @@ export function parseResume(text) {
   const rawLines = clean
     .split(/\n|(?:\s[•▪●◦·]\s)/)
     .flatMap((line) => (line.length > 400 ? line.split(/(?<=[.;])\s+/) : [line]))
-    .map((line) => line.replace(/^[\s•▪●◦·\-*–]+/, "").replace(/\s+/g, " ").trim())
+    .map((line) => line.replace(/\s+/g, " ").trim())
+    .filter(Boolean)
+    .reduce(joinWrapped, [])
+    .map((line) => line.replace(/^[\s•▪●◦·\-*–]+/, "").trim())
     .filter(Boolean);
   let section = "top";
   const lines = [];
@@ -49,6 +52,26 @@ export function parseResume(text) {
   }
   const name = lines.find((l) => !l.heading && l.text.length <= 40 && !/[@\d]/.test(l.text))?.text || "";
   return { lines, name, chars: clean.length };
+}
+
+/**
+ * PDFs wrap long bullets onto several lines. Join a line onto the one before when it
+ * clearly continues it: it starts in lower case (or with a closing bracket or comma),
+ * and the line before did not end a sentence or a heading.
+ */
+function joinWrapped(out, line) {
+  const prev = out[out.length - 1];
+  const continues = prev
+    && /^[a-z(),;&]/.test(line)
+    && !/[.:!?]$/.test(prev)
+    && prev.length > 40
+    && !/^[•▪●◦·\-*–]/.test(line);
+  if (continues) {
+    out[out.length - 1] = `${prev} ${line}`;
+  } else {
+    out.push(line);
+  }
+  return out;
 }
 
 /**

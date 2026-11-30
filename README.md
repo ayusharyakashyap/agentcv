@@ -23,7 +23,7 @@ several AgentCVs at once and checks every answer against each candidate's publis
 
 ## The résumé checker (for everyone)
 
-`/check/` works for any résumé. Paste a résumé and a job post and it shows, line by line,
+`/check/` works for any résumé. Upload a PDF or Word file (read in the browser with Mozilla PDF.js and a small built-in .docx reader; never uploaded), or paste the text, add a job post, and it shows, line by line,
 which skills are shown in real work, which are only listed, and which are missing (with
 related lines), plus honest tips. "Create share link" packs the résumé into the URL's
 `#fragment` (deflate + base64url). Browsers never send that part to a server, so nothing
@@ -87,6 +87,7 @@ site.
 
 ## Credits
 
+PDF reading uses Mozilla PDF.js (`vendor/pdfjs/`, Apache 2.0).
 Runtime, build scripts and templates in `vendor/agentify-website/` come from
 [cognizant-ai-labs/agentic-web](https://github.com/cognizant-ai-labs/agentic-web) (Apache 2.0).
 Meera Iyer and Daniel Tan are fictional sample candidates. AgentCV code: Apache 2.0.
