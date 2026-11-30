@@ -153,6 +153,7 @@ async function commonFiles(out, network) {
   ].join("\n\n");
   await writeFile(path.join(out, "styles.css"), css);
   await cp(path.join(ROOT, "src/styles/favicon.svg"), path.join(out, "favicon.svg"));
+  await cp(path.join(ROOT, "vendor/fonts"), path.join(out, "fonts"), { recursive: true });
   await writeFile(path.join(out, "links.json"), `${JSON.stringify({ version: 1, networks: { [network]: {} } }, null, 2)}\n`);
 }
 
@@ -310,15 +311,12 @@ async function buildCheck(config, outRoot) {
 
 async function buildLanding(config, pool, outRoot) {
   const html = await readFile(path.join(ROOT, "src/landing/index.html"), "utf8");
-  const cards = pool.map((c) => `        <a class="card person" href="./${c.id}/">
-          <p class="card-kicker">${c.sample ? "Fictional sample" : "Candidate"}</p>
-          <h3>${escapeHtml(c.name)}</h3>
-          <p class="small muted"><code>${escapeHtml(c.networkUrl)}</code></p>
-        </a>`).join("\n");
+  const cards = pool.map((c) => `          <li><a href="./${c.id}/">${escapeHtml(c.name)}</a><span class="small muted">${c.sample ? "A made-up sample, for the comparison" : "Real candidate"}</span></li>`).join("\n");
   await writeFile(path.join(outRoot, "index.html"), html.replace("<!--CANDIDATES-->", cards));
   const css = await readFile(path.join(ROOT, "src/styles/agentcv.css"), "utf8");
   await writeFile(path.join(outRoot, "styles.css"), css);
   await cp(path.join(ROOT, "src/styles/favicon.svg"), path.join(outRoot, "favicon.svg"));
+  await cp(path.join(ROOT, "vendor/fonts"), path.join(outRoot, "fonts"), { recursive: true });
   // GitHub Pages: serve files as they are (no Jekyll), so folders such as .well-known work.
   await writeFile(path.join(outRoot, ".nojekyll"), "");
   // Netlify / Cloudflare Pages headers (GitHub Pages already sends CORS on every file).

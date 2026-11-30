@@ -3,7 +3,7 @@
 // never send to any server.
 //
 // site-actions.js wraps these same methods for the assistant.
-import { checkResume, parseResume, stripContacts, RESUME_LIMIT } from "../lib/resume-text.js";
+import { checkResume, parseResume, stripContacts, markupResume, RESUME_LIMIT } from "../lib/resume-text.js";
 import { ResumeFile } from "./resume-file.js";
 
 const EXAMPLE_RESUME = `Alex Rivera (example)
@@ -298,33 +298,40 @@ export class CheckPage {
   renderResult(result) {
     const out = document.querySelector("#result");
     out.hidden = false;
-    const lineRef = (l) => h("span.line-ref", {}, h("span.line-n", { text: `line ${l.n}` }), ` “${l.text}”`);
-    const pct = result.coverage.percent;
-    out.replaceChildren(...[
-      h("div.coverage", {},
-        h("div.meter", { role: "img", "aria-label": `${pct} percent of the job's skills appear in the résumé` },
-          h("div.meter-fill", { style: `width:${pct}%` })),
-        h("p", {}, h("strong", { text: result.coverage.text }), ".")),
-      h("div.result-cols", {},
-        h("div", {},
-          h("h3", {}, h("span.dot.dot-good"), `Shown in work or projects (${result.shown.length})`),
-          result.shown.length
-            ? h("ul.evidence", {}, ...result.shown.map((s) => h("li", {}, h("strong", { text: s.label }), h("div.small", {}, lineRef(s.lines[0])))))
-            : h("p.muted.small", { text: "None yet." })),
-        h("div", {},
-          h("h3", {}, h("span.dot.dot-mid"), `Only listed in skills (${result.listed.length})`),
-          result.listed.length
-            ? h("ul.evidence", {}, ...result.listed.map((s) => h("li", {}, h("strong", { text: s.label }))))
-            : h("p.muted.small", { text: "None." }),
-          h("h3", {}, h("span.dot.dot-bad"), `Not mentioned (${result.missing.length})`),
-          result.missing.length
-            ? h("ul.evidence", {}, ...result.missing.map((s) => h("li", {}, h("strong", { text: s.label }),
-              s.related ? h("div.small.muted", {}, `Related: ${s.related.map((r) => `${r.label} (line ${r.line.n})`).join(", ")}`) : null)))
-            : h("p.muted.small", { text: "None." }))),
-      h("h3", { text: "Tips" }),
-      h("ul.bullets", {}, ...result.tips.map((t) => h("li", { text: t }))),
+    const lines = markupResume(this.resumeText(), result);
+    const sheet = h("div.sheet.resume", { "aria-label": "The résumé, marked up" },
+      ...lines.map((line) => h(`div.resume-line${line.heading ? ".heading" : ""}${line.notes.length ? ".has-note" : ""}`, { id: `line-${line.n}` },
+        h("span.ln", { "aria-hidden": "true", text: String(line.n) }),
+        h("span.txt", {},
+          ...line.pieces.map((piece) => (piece.mark
+            ? h(`mark.hl-${piece.mark}`, { title: `${piece.label}: ${piece.mark === "shown" ? "shown in work" : "only listed"}` }, piece.text)
+            : piece.text)),
+          line.notes.length
+            ? h("span.notes", {}, ...line.notes.map((note) => h("span", { text: note.label })))
+            : null))));
+    const c = result.coverage;
+    const tally = h("aside.tally", { "aria-label": "Summary" },
+      h("p.big", {}, `${c.shown + c.listed}`, h("small", { text: ` of ${c.requested} skills found` })),
+      h("div.key", {},
+        h("span", {}, h("mark.hl-shown", { text: `${c.shown} shown` }), " in work"),
+        h("span", {}, h("mark.hl-listed", { text: `${c.listed} only listed` }))),
+      h("h3", { text: `Not on the résumé (${result.missing.length})` }),
+      result.missing.length
+        ? h("ul", {}, ...result.missing.map((m) => h("li", {},
+          h("span.chip.chip-missing", { text: m.label }),
+          m.related ? h("span.related", { text: `Related: ${m.related.map((r) => `${r.label}, line ${r.line.n}`).join("; ")}` }) : null)))
+        : h("p.small.muted", { text: "Nothing missing." }),
+      result.listed.length
+        ? h("div", {}, h("h3", { text: "Only listed" }),
+          h("ul", {}, ...result.listed.map((m) => h("li", {}, h("span.chip.chip-listed", { text: m.label })))))
+        : null);
+    out.replaceChildren(
+      h("h2", { text: "Your résumé, marked up" }),
+      h("p.small.muted", { text: "Green: the skill appears in work, projects or study. Yellow: it appears only in a skills list. Margin notes name the skills each line proves." }),
+      h("div.markup", {}, sheet, tally),
+      h("div.tips", {}, h("h3", { text: "What to do next" }), h("ul.bullets", {}, ...result.tips.map((t) => h("li", { text: t })))),
       h("p.honesty", { text: result.note }),
-    ].filter(Boolean));
+    );
   }
 }
 

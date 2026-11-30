@@ -197,3 +197,59 @@ export function stripContacts(text) {
     });
   return { text: out, removed };
 }
+
+/**
+ * Mark up the résumé for display: each line split into plain and highlighted pieces,
+ * with margin notes naming the skills the line proves. Highlights come from the same
+ * patterns as the check, so the picture and the numbers always agree.
+ *
+ * :param resumeText: The résumé as plain text.
+ * :param result: A successful checkResume result for the same text.
+ * :return: [{n, section, heading, pieces: [{text, mark?, label?}], notes: [{label, kind}]}].
+ */
+export function markupResume(resumeText, result) {
+  const resume = parseResume(resumeText);
+  const kinds = [
+    ...result.shown.map((s) => ({ ...s, kind: "shown" })),
+    ...result.listed.map((s) => ({ ...s, kind: "listed" })),
+  ].map((s) => ({
+    ...s,
+    patterns: SKILLS.some((k) => k.id === s.skill) ? patternsFor(s.skill) : [aliasPattern(s.label)],
+  }));
+  return resume.lines.map((line) => {
+    if (line.heading) return { n: line.n, section: line.section, heading: true, pieces: [{ text: line.text }], notes: [] };
+    const lower = line.text.toLowerCase();
+    const ranges = [];
+    const notes = [];
+    for (const skill of kinds) {
+      if (line.section === "skills" && skill.kind === "shown") continue;
+      let hit = false;
+      for (const pattern of skill.patterns) {
+        const global = new RegExp(pattern.source, "gi");
+        for (let m = global.exec(lower); m; m = global.exec(lower)) {
+          const start = m.index + m[1].length;
+          const end = m.index + m[0].length;
+          if (end > start && !ranges.some((r) => start < r.end && end > r.start)) {
+            ranges.push({ start, end, kind: skill.kind, label: skill.label });
+            hit = true;
+          }
+          if (global.lastIndex === m.index) global.lastIndex += 1;
+        }
+      }
+      // A skills-list line only counts as "listed"; a work line counts as "shown".
+      if (hit && line.section !== "skills") {
+        notes.push({ label: skill.label, kind: line.section === "skills" ? "listed" : skill.kind });
+      }
+    }
+    ranges.sort((a, b) => a.start - b.start);
+    const pieces = [];
+    let at = 0;
+    for (const r of ranges) {
+      if (r.start > at) pieces.push({ text: line.text.slice(at, r.start) });
+      pieces.push({ text: line.text.slice(r.start, r.end), mark: line.section === "skills" ? "listed" : r.kind, label: r.label });
+      at = r.end;
+    }
+    if (at < line.text.length) pieces.push({ text: line.text.slice(at) });
+    return { n: line.n, section: line.section, heading: false, pieces, notes };
+  });
+}

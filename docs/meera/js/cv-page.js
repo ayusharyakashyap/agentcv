@@ -36,6 +36,11 @@ export function h(tag, attrs, ...children) {
   return el;
 }
 
+/** "2027-01-15" → "15 Jan 2027". */
+function niceDate(iso) {
+  return new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+}
+
 function link(href, text) {
   return h("a", { href, target: "_blank", rel: "noopener noreferrer" }, text);
 }
@@ -158,12 +163,11 @@ export class CvPage {
     ].filter(Boolean);
     hero.replaceChildren(...[
       cv.sample ? h("p.sample-badge", { text: "Fictional sample candidate, for demonstration" }) : null,
-      h("p.eyebrow", { text: "AgentCV · a résumé you can talk to" }),
       h("h1", { id: "candidate-name", text: cv.name }),
       h("p.headline", { text: cv.headline }),
       cv.summary ? h("p.summary", { text: cv.summary }) : null,
       h("p.meta", {}, cv.location ? h("span", { text: cv.location }) : null),
-      linkList.length ? h("p.links", {}, ...linkList.flatMap((a, i) => (i ? [" · ", a] : [a]))) : null,
+      linkList.length ? h("p.links", {}, ...linkList) : null,
       h("div.top-skills", { "aria-label": "Most evidenced skills" },
         ...topSkills(cv).slice(0, 10).map((s) => h("span.chip", { title: `${s.evidenceCount} items show this`, text: s.label }))),
     ].filter(Boolean));
@@ -176,7 +180,7 @@ export class CvPage {
       ...(windows.length
         ? windows.map((w) => h("li", {},
           h("strong", { text: w.kind.charAt(0).toUpperCase() + w.kind.slice(1) }), ": ",
-          w.to ? `${withWeekday(w.from)} to ${withWeekday(w.to)}` : `from ${withWeekday(w.from)}`,
+          w.to ? `${niceDate(w.from)} to ${niceDate(w.to)}` : `from ${niceDate(w.from)}`,
           w.note ? h("span.muted", { text: ` (${w.note})` }) : null))
         : [h("li", { text: "No availability published." })]),
     );
@@ -189,7 +193,7 @@ export class CvPage {
       return h("li.timeline-item", { id: `exp-${job.id}` },
         h("div.when", { text: profile.when }),
         h("div.what", {},
-          h("h3", {}, job.role, h("span.org", { text: ` · ${job.org}` })),
+          h("h3", {}, job.role, h("span.org", { text: `, ${job.org}` })),
           h("p", { text: job.summary }),
           job.highlights?.length ? h("ul.highlights", {}, ...job.highlights.map((line) => h("li", { text: line }))) : null,
           h("div.tags", {}, ...(job.skills || []).map((id) => h("span.tag", { text: skillLabel(id) })))));

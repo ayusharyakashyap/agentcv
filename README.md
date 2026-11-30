@@ -87,7 +87,7 @@ site.
 
 ## Credits
 
-PDF reading uses Mozilla PDF.js (`vendor/pdfjs/`, Apache 2.0).
+PDF reading uses Mozilla PDF.js (`vendor/pdfjs/`, Apache 2.0). Fonts: Public Sans and Source Serif 4 (`vendor/fonts/`, SIL Open Font License).
 Runtime, build scripts and templates in `vendor/agentify-website/` come from
 [cognizant-ai-labs/agentic-web](https://github.com/cognizant-ai-labs/agentic-web) (Apache 2.0).
 Meera Iyer and Daniel Tan are fictional sample candidates. AgentCV code: Apache 2.0.

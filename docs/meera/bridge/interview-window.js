@@ -95,7 +95,7 @@ export class InterviewWindow {
     header.className = "topbar";
     const brand = InterviewWindow.el("span", "", "brand");
     brand.append("Agent", InterviewWindow.el("span", "CV"));
-    header.append(brand, InterviewWindow.el("span", ` · ${state.cv.name}`, "muted"));
+    header.append(brand, InterviewWindow.el("span", `Interview request for ${state.cv.name}`, "muted"));
     return header;
   }
 
