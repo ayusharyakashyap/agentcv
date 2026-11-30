@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "resume_check",
+      "front_man": "resume_assistant",
+      "aliases": [
+        "resume_check",
+        "resume_assistant"
+      ],
+      "url": "resume_check"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

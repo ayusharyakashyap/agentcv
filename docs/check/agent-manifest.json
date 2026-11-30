@@ -1,0 +1,79 @@
+{
+  "brand": "AgentCV résumé checker",
+  "networks": [
+    {
+      "name": "resume_check",
+      "front_man": "resume_assistant",
+      "hocon": "./resume_check.network.json",
+      "description": "Ask about any résumé pasted on this page: fit for a job post with line-by-line evidence, what the person has done, and how to word it better.",
+      "tags": [
+        "agentified-website",
+        "agentcv"
+      ],
+      "sample_queries": [
+        "How well does this résumé fit the job post? Cite the lines.",
+        "What has this person built with Python?",
+        "Which skills in the job post are missing from the résumé?",
+        "Suggest clearer wording for the first experience bullet.",
+        "Is this candidate better than other applicants?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+    "mock": false,
+    "byok_router": "https://generativelanguage.googleapis.com/v1beta/openai"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls no other site and shares nothing: the résumé on this page belongs to the visitor."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "resume_check",
+    "front_man": "resume_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0d5c63"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "resume_check",
+        "front_man": "resume_assistant",
+        "aliases": [
+          "resume_check",
+          "resume_assistant"
+        ],
+        "url": "resume_check"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_resume",
+      "check_fit",
+      "set_job_post"
+    ]
+  }
+}

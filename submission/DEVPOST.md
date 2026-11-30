@@ -30,6 +30,7 @@ it can't inflate you.
   site, where the recruiter types their own details. The chat only gets a reference.
 - **No key needed to try it:** "Check fit" and "Compare without AI" run entirely in page
   code. For the assistants, a free Google AI Studio key or Connect with OpenRouter works.
+- **A résumé checker for everyone:** paste any résumé and job post to see skills shown, only listed or missing, line by line. A share link carries the résumé in its #fragment (never uploaded), so a recruiter can check it or talk to it with the `resume_check` agent.
 - **A building block anyone can use:** fork, fill in one `cv.json`, run one command, and
   publish your own callable résumé on GitHub Pages for free.
 

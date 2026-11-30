@@ -27,6 +27,7 @@ function agentOf(messages) {
   if (system.includes("a recruiter's desk")) return "shortlist_desk";
   if (system.includes("You check how")) return "fit_checker";
   if (system.includes("AgentCV assistant on")) return "cv_guide";
+  if (system.includes("résumé checker page")) return "resume_assistant";
   return "unknown";
 }
 
@@ -157,6 +158,16 @@ function shortlistDesk(user, results, toolNames) {
   return { text: `Board filled. ${checks.join("; ")}.` };
 }
 
+function resumeAssistant(user, results) {
+  if (!results.length) return { calls: [call("website_get_resume", {})] };
+  const resume = results.find((r) => r.name === "website_get_resume")?.value?.result;
+  if (!resume?.hasResume) return { text: "Please paste the résumé in the box on the page first." };
+  const check = results.find((r) => r.name === "website_check_fit")?.value?.result;
+  if (!check) return { calls: [call("website_check_fit", {})] };
+  if (!check.ok) return { text: check.reason };
+  return { text: `Coverage: ${check.coverage.text}. Shown: ${check.shown.map((s) => `${s.label} (line ${s.lines[0].n})`).join(", ")}. Missing: ${check.missing.map((m) => m.label).join(", ")}.` };
+}
+
 // ---- HTTP ---------------------------------------------------------------------------
 
 function cors(res) {
@@ -204,6 +215,7 @@ http.createServer((req, res) => {
       reply = agent === "fit_checker" ? fitChecker(user, results)
         : agent === "cv_guide" ? cvGuide(user, results, toolNames)
           : agent === "shortlist_desk" ? shortlistDesk(user, results, toolNames)
+            : agent === "resume_assistant" ? resumeAssistant(user, results)
             : { text: "unknown agent" };
     } catch (error) {
       reply = { text: `fake-llm error: ${error.message}` };

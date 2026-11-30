@@ -1,0 +1,359 @@
+/* Assistant layout. Append to the site's stylesheet and set the colors to the site's palette. */
+.assistant { margin-top: 48px; }
+
+/* The runtime reads these variables for its chat, settings and agent panels.
+   The chat background below also uses --ns-bg. White text sits on --ns-primary (the
+   visitor's messages, Send, and the chat form and settings buttons) and on --ns-accent
+   (Send while a turn is steered), so give both at least 4.5:1 contrast with white.
+   --ns-accent also underlines the chat header. */
+#agent-app {
+  --ns-font: system-ui, sans-serif;
+  --ns-bg: #ffffff;
+  --ns-fg: #1f2328;
+  --ns-primary: #2563eb;
+  --ns-accent: #2563eb;
+  --ns-border: #d0d7de;
+  --ns-panelbg: #ffffff;
+  --ns-msgbg: #f6f8fa;
+  --ns-muted: #59636e;
+}
+
+.assistant-panels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 240px;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+/* Set the height once the runtime has mounted the chat, so a failed load leaves no
+   empty box. */
+#agent-app.ns-composed-app [data-ns-slot="chat"] { height: 720px; }
+/* The runtime gives the chat no background of its own. Keep --ns-msgbg different from
+   --ns-bg, or bot replies lose their bubble. */
+#agent-app .ns-chat { background: var(--ns-bg); }
+
+/* Site-wide form rules often stretch the runtime's own controls. Undo them here. */
+#agent-app input[type="checkbox"],
+#agent-app input[type="radio"] { width: auto; }
+#agent-app .ns-header { flex-wrap: wrap; }
+/* Site label rules add margins and bold text, and the inputs inside the labels inherit
+   the weight. */
+#agent-app .ns-settings-body label { margin: 4px 0; font-weight: 400; }
+/* Chat forms label radio groups with a legend, so site legend fonts would reach them. */
+#agent-app .ns-w-label { font-family: inherit; }
+/* Site label rules add margins to chat form fields and make their options bold. */
+#agent-app .ns-widget label { margin: 0; }
+#agent-app .ns-w-radio label,
+#agent-app .ns-w-multi label,
+#agent-app .ns-w-toggle { font-weight: 400; }
+/* The runtime sizes radio and multi-choice options but not the checkbox label. */
+#agent-app .ns-w-toggle { font-size: 13px; }
+/* The runtime spaces its buttons with gap. A site's button margin pushes Send below the input. */
+#agent-app button { margin: 0; }
+/* Chat choices are buttons with a light background. A site's button color can hide their
+   titles. */
+#agent-app .ns-w-choice { color: var(--ns-fg); }
+/* A site's button:hover background also reaches the runtime's plain buttons, behind
+   their dark text. Keep the runtime's own backgrounds. */
+#agent-app .ns-devtoggle:not(.on):hover,
+#agent-app .ns-modal-close:hover { background: transparent; }
+#agent-app .ns-w-choice:disabled:hover { background: #fafbfc; }
+/* The runtime's message rule hides the partner consent card's own background, and its
+   Decline label then has too little contrast. */
+#agent-app .ns-consent { background: #fffbeb; }
+/* While a consent card waits, the status line above it already says "Contacting", though
+   nothing has been sent. Hide it until the visitor answers. */
+#agent-app .ns-msgs:has(.ns-consent-actions) > .ns-turn-status { display: none; }
+/* Long links in a reply would run out of the bubble on a phone. "anywhere" would also
+   let the consent card's buttons shrink and split their labels. */
+#agent-app .ns-msg { overflow-wrap: break-word; }
+/* On a phone the consent card is too narrow for its three buttons in one row, and
+   "Always allow" breaks onto two lines. Keep each label whole and wrap the row. */
+#agent-app .ns-consent-actions { flex-wrap: wrap; }
+#agent-app .ns-consent-actions button { white-space: nowrap; }
+
+/* site.js and the runtime add their confirmation dialogs to <body>, outside #agent-app.
+   Site h2 rules reach the heading, and the two buttons touch. A right margin keeps
+   wrapped buttons lined up on the left. */
+body > dialog h2 { margin: 0 0 12px; font: 700 1.25em system-ui, sans-serif; }
+body > dialog button { margin-right: 8px; }
+/* site.js's dialog: the details in two columns, and a plain decline button, so the two
+   choices do not look the same. */
+.assistant-review { max-width: 640px; width: 85%; max-height: 85vh; overflow: auto; border: 1px solid #888; border-radius: 12px; padding: 24px; font: 16px system-ui, sans-serif; }
+.assistant-review dl { display: grid; grid-template-columns: fit-content(40%) 1fr; gap: 4px 16px; margin: 12px 0; }
+.assistant-review dt { font-weight: 600; }
+.assistant-review dd { margin: 0; overflow-wrap: anywhere; }
+.assistant-review details { margin: 12px 0; }
+.assistant-review pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.assistant-review .assistant-decline { background: transparent; color: inherit; border: 1px solid currentColor; }
+
+@media (max-width: 760px) {
+  .assistant-panels { grid-template-columns: 1fr; }
+  /* On a phone, each detail goes under its label, so an email is not split. */
+  .assistant-review dl { grid-template-columns: 1fr; gap: 0; }
+  .assistant-review dd { margin-bottom: 8px; }
+}
+
+
+/* AgentCV design. Shared by every candidate page, the recruiter desk and the landing
+   page. The runtime's assistant rules (templates/assistant.css) are appended by the
+   build, with the --ns-* colours set below. No web fonts and no third-party files. */
+
+:root {
+  --paper: #f6f3ec;
+  --card: #fffdf8;
+  --ink: #16181c;
+  --ink-2: #3c4049;
+  --muted: #5d6270;
+  --line: #e2ddd1;
+  --accent: #0d5c63;
+  --accent-ink: #ffffff;
+  --accent-soft: #dceeed;
+  --warn: #8a3b12;
+  --warn-soft: #fbe9dc;
+  --good: #1f6b3a;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.55 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-underline-offset: 2px; }
+a:hover { text-decoration-thickness: 2px; }
+code, pre { font-family: var(--mono); font-size: 0.9em; }
+h1, h2, h3 { font-family: var(--serif); line-height: 1.2; color: var(--ink); }
+h2 { font-size: 1.7rem; margin: 0 0 12px; }
+h3 { font-size: 1.15rem; margin: 0 0 6px; }
+
+.skip { position: absolute; left: -999px; top: 0; }
+.skip:focus { left: 12px; top: 12px; background: var(--card); padding: 8px 12px; z-index: 10; }
+
+/* Top bar */
+.topbar {
+  position: sticky; top: 0; z-index: 5;
+  display: flex; align-items: center; gap: 24px; flex-wrap: wrap;
+  padding: 12px clamp(16px, 4vw, 48px);
+  background: rgba(246, 243, 236, 0.92);
+  backdrop-filter: saturate(1.4) blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.brand { font: 700 1.25rem var(--serif); color: var(--ink); text-decoration: none; letter-spacing: -0.01em; }
+.brand span { color: var(--accent); }
+.topbar nav { display: flex; gap: 18px; flex-wrap: wrap; font-size: 0.95rem; }
+.topbar nav a { color: var(--ink-2); text-decoration: none; }
+.topbar nav a:hover { color: var(--accent); }
+
+main { max-width: 1180px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 48px) 64px; }
+main > section { margin-top: 56px; }
+
+/* Hero */
+.hero { padding-top: 48px; margin-top: 0 !important; }
+.eyebrow { text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.78rem; color: var(--accent); font-weight: 600; margin: 0 0 10px; }
+.hero h1 { font-size: clamp(2.4rem, 5vw, 3.8rem); margin: 0 0 10px; letter-spacing: -0.02em; }
+.headline { font-size: 1.25rem; color: var(--ink-2); max-width: 46rem; margin: 0 0 10px; }
+.summary { max-width: 46rem; color: var(--ink-2); margin: 0 0 10px; }
+.meta, .links { margin: 6px 0; color: var(--muted); }
+.links a { font-weight: 600; }
+.top-skills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.sample-badge {
+  display: inline-block; margin: 0 0 14px; padding: 6px 12px; border-radius: 999px;
+  background: var(--warn-soft); color: var(--warn); font-weight: 700; font-size: 0.9rem;
+}
+
+.chip, .tag {
+  display: inline-block; border-radius: 999px; padding: 4px 11px; font-size: 0.85rem;
+  background: var(--accent-soft); color: var(--accent); font-weight: 600; margin: 0 6px 6px 0;
+}
+.tag { background: #efebe1; color: var(--ink-2); font-weight: 500; padding: 2px 9px; font-size: 0.8rem; }
+.chip-missing { background: var(--warn-soft); color: var(--warn); }
+
+.band { margin-top: 28px !important; padding: 14px 18px; border: 1px dashed var(--line); border-radius: var(--radius); background: var(--card); }
+.band h2 { font-size: 1rem; font-family: var(--sans); text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin: 0 0 6px; }
+.inline-list { list-style: none; padding: 0; margin: 0; display: flex; gap: 24px; flex-wrap: wrap; }
+.muted { color: var(--muted); }
+
+/* Panels and forms */
+.panel {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: clamp(18px, 3vw, 32px); box-shadow: 0 1px 0 rgba(0, 0, 0, 0.03), 0 12px 32px -24px rgba(20, 30, 40, 0.35);
+}
+.lede { color: var(--ink-2); margin: 0 0 16px; max-width: 52rem; }
+label { display: block; font-weight: 600; font-size: 0.92rem; margin: 12px 0 4px; }
+input, textarea, select {
+  width: 100%; font: inherit; color: var(--ink); background: #fff;
+  border: 1px solid #cfc8b8; border-radius: 10px; padding: 9px 12px;
+}
+input:focus-visible, textarea:focus-visible, button:focus-visible, a:focus-visible, select:focus-visible {
+  outline: 3px solid #7cc4c8; outline-offset: 2px;
+}
+textarea { resize: vertical; }
+button {
+  font: 600 0.95rem var(--sans); cursor: pointer; border-radius: 10px; padding: 10px 18px;
+  background: var(--accent); color: var(--accent-ink); border: 1px solid var(--accent);
+}
+button:hover { background: #0a4a50; }
+button.secondary { background: transparent; color: var(--accent); }
+button.secondary:hover { background: var(--accent-soft); }
+button.small { padding: 4px 10px; font-size: 0.85rem; }
+button:disabled { opacity: 0.55; cursor: not-allowed; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+.field-error, .error { color: #a1260d; font-size: 0.9rem; margin: 4px 0 0; }
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+.field.wide { grid-column: 1 / -1; }
+fieldset { border: 0; padding: 0; margin: 0; }
+legend { font: 700 1.05rem var(--serif); padding: 0; }
+
+/* Fit check and assistant */
+.duo { display: grid; grid-template-columns: 1fr; gap: 28px; margin-top: 40px; }
+#fit form { max-width: 760px; }
+.fit-result { margin-top: 22px; border-top: 1px solid var(--line); padding-top: 18px; }
+.coverage p { margin: 8px 0 0; font-size: 1.05rem; }
+.meter { height: 12px; background: #ece6d8; border-radius: 999px; overflow: hidden; max-width: 520px; }
+.meter-fill { height: 100%; background: linear-gradient(90deg, #0d5c63, #2b8a83); border-radius: 999px; }
+.evidence { padding-left: 18px; }
+.evidence li { margin: 6px 0; }
+.honesty { font-size: 0.88rem; color: var(--muted); border-left: 3px solid var(--accent); padding-left: 10px; margin-top: 16px; }
+.assistant-note { font-size: 0.9rem; color: var(--muted); }
+#assistant-status { font-size: 0.9rem; color: var(--ink-2); }
+
+/* Timeline */
+.timeline { list-style: none; padding: 0; margin: 0; border-left: 2px solid var(--line); }
+.timeline-item { display: grid; grid-template-columns: 170px 1fr; gap: 18px; padding: 0 0 26px 22px; position: relative; }
+.timeline-item::before { content: ""; position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); border: 2px solid var(--paper); }
+.when { color: var(--muted); font-size: 0.9rem; padding-top: 2px; }
+.what p { margin: 4px 0; color: var(--ink-2); }
+.org { font-family: var(--sans); font-weight: 500; color: var(--muted); font-size: 0.95rem; }
+.highlights { margin: 6px 0; padding-left: 18px; color: var(--ink-2); }
+.tags { margin-top: 8px; }
+
+/* Projects */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; display: flex; flex-direction: column; }
+.card p { margin: 4px 0; color: var(--ink-2); }
+.card-kicker { font-size: 0.8rem; color: var(--muted) !important; text-transform: uppercase; letter-spacing: 0.06em; }
+.outcome { font-weight: 600; color: var(--good) !important; }
+.card-link { margin-top: auto !important; padding-top: 8px; font-weight: 600; }
+.bullets { padding-left: 20px; }
+.bullets li { margin: 6px 0; }
+
+/* For agents */
+.agents-box { background: #10292c; color: #e9f2f1; border-color: #10292c; }
+.agents-box h2, .agents-box h3 { color: #fff; }
+.agents-box a { color: #8fe3da; }
+.agents-box .network { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; background: rgba(255,255,255,0.07); padding: 10px 14px; border-radius: 10px; }
+.agents-box .network span { text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.75rem; color: #9fbcb8; }
+.agents-box code { color: #fff; word-break: break-all; }
+.agents-box button.secondary { color: #8fe3da; border-color: #8fe3da; }
+.agents-box button.secondary:hover { background: rgba(143, 227, 218, 0.12); }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 12px; }
+
+/* Interview */
+.flash { animation: flash 1.6s ease-out; }
+@keyframes flash { 0% { box-shadow: 0 0 0 6px #7cc4c8; } 100% { box-shadow: none; } }
+.done { margin-top: 16px; background: #eef7f1; border: 1px solid #b9dcc5; border-radius: 10px; padding: 14px 16px; }
+pre.draft { white-space: pre-wrap; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 12px; font-size: 0.85rem; }
+
+/* Interview window (opened by another site's assistant) */
+.window-main { max-width: 640px; margin: 24px auto; padding: 0 16px; display: grid; gap: 16px; }
+.window-main .intro h1 { font-size: 2rem; margin: 0 0 8px; }
+.window-main > section, .window-main > form { margin-top: 0; }
+
+.footer { border-top: 1px solid var(--line); padding: 24px clamp(16px, 4vw, 48px); color: var(--muted); font-size: 0.9rem; text-align: center; }
+
+@media (max-width: 760px) {
+  .timeline-item { grid-template-columns: 1fr; gap: 2px; }
+  .fields, .cols { grid-template-columns: 1fr; }
+  .topbar nav { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .flash { animation: none; }
+}
+
+/* Assistant colours for the runtime */
+#agent-app {
+  --ns-font: var(--sans);
+  --ns-bg: #ffffff;
+  --ns-fg: #16181c;
+  --ns-primary: #0d5c63;
+  --ns-accent: #0d5c63;
+  --ns-border: #e2ddd1;
+  --ns-panelbg: #fffdf8;
+  --ns-msgbg: #f3efe6;
+  --ns-muted: #5d6270;
+}
+
+/* Chat height, after the runtime has mounted it */
+#agent-app.ns-composed-app [data-ns-slot="chat"] { height: 600px; }
+
+/* Shortlist desk */
+.small { font-size: 0.85rem; }
+.chip-dim { opacity: 0.55; }
+.skills-picked { margin-top: 14px; }
+.board-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.93rem; }
+th, td { text-align: left; vertical-align: top; padding: 10px 8px; border-bottom: 1px solid var(--line); }
+thead th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+tbody th a { font-weight: 700; }
+td .chip { font-size: 0.78rem; padding: 2px 8px; }
+.check { font-weight: 700; white-space: nowrap; }
+.check-verified { color: var(--good); }
+.check-differs { color: #a1260d; }
+.check-unchecked { color: var(--muted); }
+
+/* Landing */
+.person { text-decoration: none; color: inherit; transition: transform .15s ease, box-shadow .15s ease; }
+.person:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -22px rgba(13, 92, 99, .7); }
+.steps { counter-reset: step; list-style: none; padding: 0; display: grid; gap: 12px; }
+.steps li { counter-increment: step; padding: 14px 16px 14px 56px; position: relative; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
+.steps li::before { content: counter(step); position: absolute; left: 16px; top: 13px; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; font-weight: 700; }
+.flow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.flow .card h3 { font-size: 1.05rem; }
+.spec-table td:first-child { width: 48%; }
+@media (max-width: 760px) { .flow { grid-template-columns: 1fr; } }
+a.button { display: inline-block; font: 600 0.95rem var(--sans); border-radius: 10px; padding: 11px 20px; background: var(--accent); color: #fff; text-decoration: none; border: 1px solid var(--accent); }
+a.button.secondary { background: transparent; color: var(--accent); }
+a.button:hover { background: #0a4a50; color: #fff; }
+
+/* First-time guidance */
+.start-here { margin-top: 28px !important; }
+.start-here h2 { font-size: 1.3rem; }
+.start-steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; counter-reset: s; }
+.start-steps li { counter-increment: s; position: relative; padding: 14px 14px 14px 52px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.start-steps li::before { content: counter(s); position: absolute; left: 14px; top: 13px; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: .9rem; }
+.start-steps a { text-decoration: none; }
+.start-steps span { display: block; color: var(--ink-2); font-size: .92rem; margin-top: 4px; }
+.setup-help { background: var(--accent-soft); border-radius: 10px; padding: 12px 14px; font-size: .93rem; margin: 0 0 14px; color: var(--ink); }
+.faq dt { font-weight: 700; margin-top: 16px; font-family: var(--serif); font-size: 1.08rem; }
+.faq dd { margin: 4px 0 0; color: var(--ink-2); }
+details.spec { margin-top: 16px; }
+details.spec summary { cursor: pointer; font-weight: 600; color: var(--accent); }
+@media (max-width: 860px) { .start-steps { grid-template-columns: 1fr; } }
+
+/* Résumé checker */
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 22px; }
+.notice { margin-top: 24px !important; background: #eef7f1; border: 1px solid #b9dcc5; border-radius: 12px; padding: 14px 18px; }
+.notice-error { background: var(--warn-soft); border-color: #f0c9ad; }
+.privacy-line { font-size: .92rem; color: var(--ink-2); margin: 14px 0 0; }
+.result-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 10px; }
+.result-cols h3 { font-family: var(--sans); font-size: 1rem; margin-top: 12px; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; vertical-align: 1px; }
+.dot-good { background: var(--good); } .dot-mid { background: #c58a12; } .dot-bad { background: #b4441c; }
+.line-n { display: inline-block; font: 600 .75rem var(--mono); background: #efebe1; border-radius: 6px; padding: 1px 6px; margin-right: 4px; color: var(--ink-2); }
+.line-ref { color: var(--ink-2); }
+.check-line { display: flex; gap: 8px; align-items: center; font-weight: 500; }
+.check-line input { width: auto; }
+.share-out { margin-top: 14px; }
+.row.tight { margin-top: 4px; flex-wrap: nowrap; }
+.row.tight input { flex: 1; font-family: var(--mono); font-size: .85rem; }
+@media (max-width: 860px) { .two, .result-cols { grid-template-columns: 1fr; } }

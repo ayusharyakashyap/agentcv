@@ -1,0 +1,176 @@
+// Checks a résumé pasted as plain text against a job post.
+//
+// Same rule as the AgentCV matcher: code finds the evidence, the AI only phrases it.
+// For each skill the job asks for, the result says where the résumé shows it:
+//   - "shown": a line about work, a project or study mentions it (the line is the proof)
+//   - "listed": only a skills list mentions it, with no line showing it used
+//   - "missing": the résumé does not mention it
+// Pure functions: no DOM and no fetch.
+import { skillsInText, canonicalSkill, skillLabel, skillGroup, aliasPattern, SKILLS, RELATED } from "./skills.js";
+
+export const RESUME_LIMIT = 15000;
+export const JOB_LIMIT = 6000;
+export const MAX_CHECK_SKILLS = 25;
+
+const SECTION_PATTERNS = [
+  ["skills", /^(technical\s+)?(skills|technologies|tech stack|tools|core competencies|competencies|languages\s*(and|&)\s*tools)\b/i],
+  ["experience", /^(work\s+|professional\s+)?(experience|employment|work history|internships?)\b/i],
+  ["projects", /^(personal\s+|selected\s+|academic\s+)?projects?\b/i],
+  ["education", /^(education|academics?|qualifications)\b/i],
+  ["achievements", /^(achievements|awards|honou?rs|accomplishments|certifications?|publications)\b/i],
+  ["summary", /^(summary|profile|about( me)?|objective)\b/i],
+];
+
+/**
+ * Split pasted résumé text into numbered lines, each with the section it sits in.
+ *
+ * :param text: The résumé as plain text (copied from a PDF or a document).
+ * :return: {lines: [{n, text, section}], name, chars}.
+ */
+export function parseResume(text) {
+  const clean = String(text || "").replace(/\r/g, "").slice(0, RESUME_LIMIT);
+  const rawLines = clean
+    .split(/\n|(?:\s[•▪●◦·]\s)/)
+    .flatMap((line) => (line.length > 400 ? line.split(/(?<=[.;])\s+/) : [line]))
+    .map((line) => line.replace(/^[\s•▪●◦·\-*–]+/, "").replace(/\s+/g, " ").trim())
+    .filter(Boolean);
+  let section = "top";
+  const lines = [];
+  for (const line of rawLines) {
+    const heading = line.length <= 40 && SECTION_PATTERNS.find(([, pattern]) => pattern.test(line.replace(/[:|]+$/, "")));
+    if (heading) {
+      section = heading[0];
+      lines.push({ n: lines.length + 1, text: line, section, heading: true });
+      continue;
+    }
+    // "Skills: Python, React" on one line counts as a skills list too.
+    const inlineSkills = /^(technical\s+)?(skills|technologies|tech stack|tools|languages)\s*[:\-–]/i.test(line);
+    lines.push({ n: lines.length + 1, text: line, section: inlineSkills ? "skills" : section });
+  }
+  const name = lines.find((l) => !l.heading && l.text.length <= 40 && !/[@\d]/.test(l.text))?.text || "";
+  return { lines, name, chars: clean.length };
+}
+
+/**
+ * Check a résumé against a job post or a list of skills.
+ *
+ * :param resumeText: The résumé as plain text.
+ * :param request: {jobText?, skills?, role?}.
+ * :return: {ok: true, ...} or {ok: false, reason}.
+ */
+export function checkResume(resumeText, request = {}) {
+  const resume = parseResume(resumeText);
+  if (resume.lines.length < 3) {
+    return { ok: false, reason: "Paste the résumé text first (copy it from the PDF or document)." };
+  }
+  const jobText = String(request.jobText || "").slice(0, JOB_LIMIT);
+  const phrases = Array.isArray(request.skills) ? request.skills.map((s) => String(s).trim().slice(0, 60)).filter(Boolean) : [];
+  if (!jobText.trim() && !phrases.length) {
+    return { ok: false, reason: "Paste the job post, or list the skills to check." };
+  }
+  const requested = [];
+  const seen = new Set();
+  const add = (entry) => {
+    const key = entry.id || `raw:${entry.phrase.toLowerCase()}`;
+    if (!seen.has(key) && requested.length < MAX_CHECK_SKILLS) {
+      seen.add(key);
+      requested.push(entry);
+    }
+  };
+  for (const phrase of phrases) {
+    const id = canonicalSkill(phrase);
+    add(id ? { id, phrase } : { id: null, phrase });
+  }
+  for (const id of skillsInText(jobText)) add({ id, phrase: skillLabel(id) });
+  if (!requested.length) {
+    return { ok: false, reason: "No skills were recognised in that job post. List the skills to check instead, such as Python, SQL or React." };
+  }
+
+  const shown = [];
+  const listed = [];
+  const missing = [];
+  const linesFor = (patterns) => resume.lines.filter((line) => !line.heading && patterns.some((p) => p.test(` ${line.text.toLowerCase()} `)));
+  for (const entry of requested) {
+    const hits = linesFor(entry.id ? patternsFor(entry.id) : [aliasPattern(entry.phrase)]);
+    const work = hits.filter((line) => line.section !== "skills");
+    const item = {
+      skill: entry.id || entry.phrase,
+      label: entry.id ? skillLabel(entry.id) : entry.phrase,
+      group: entry.id ? skillGroup(entry.id) : "Other",
+    };
+    if (work.length) {
+      shown.push({ ...item, lines: work.slice(0, 3).map(({ n, text, section }) => ({ n, text: text.slice(0, 220), section })), count: work.length });
+    } else if (hits.length) {
+      listed.push({ ...item, lines: hits.slice(0, 1).map(({ n, text }) => ({ n, text: text.slice(0, 220) })) });
+    } else {
+      const relatedIds = entry.id ? RELATED[entry.id] || [] : [];
+      const related = [];
+      for (const id of relatedIds) {
+        const lines = linesFor(patternsFor(id)).filter((line) => line.section !== "skills");
+        if (lines.length) related.push({ skill: id, label: skillLabel(id), line: { n: lines[0].n, text: lines[0].text.slice(0, 220) } });
+      }
+      missing.push(related.length ? { ...item, related: related.slice(0, 3) } : item);
+    }
+  }
+  const total = requested.length;
+  return {
+    ok: true,
+    role: String(request.role || "").slice(0, 120),
+    coverage: {
+      shown: shown.length,
+      listed: listed.length,
+      missing: missing.length,
+      requested: total,
+      percent: Math.round((100 * (shown.length + listed.length)) / total),
+      text: `${shown.length + listed.length} of ${total} skills appear in the résumé (${shown.length} shown in work or projects, ${listed.length} only listed)`,
+    },
+    shown,
+    listed,
+    missing,
+    tips: tipsFor(listed, missing),
+    note: "Found by matching skill names, not by AI. 'Missing' means the résumé does not mention it, not that the person cannot do it. Wording the résumé doesn't use can be missed.",
+  };
+}
+
+function patternsFor(id) {
+  const skill = SKILLS.find((s) => s.id === id);
+  return [...(skill.label.length > 2 ? [skill.label] : []), ...skill.aliases].map(aliasPattern);
+}
+
+function tipsFor(listed, missing) {
+  const tips = [];
+  if (listed.length) {
+    tips.push(`Only in a skills list: ${listed.map((s) => s.label).join(", ")}. If you have used these, add a line under a job or project saying where and what for.`);
+  }
+  const near = missing.filter((m) => m.related);
+  if (near.length) {
+    tips.push(`Related work found for ${near.map((m) => m.label).join(", ")}: say so in your own words, for example "${near[0].label}" next to the ${near[0].related[0].label} line.`);
+  }
+  const absent = missing.filter((m) => !m.related);
+  if (absent.length) {
+    tips.push(`Not mentioned: ${absent.map((s) => s.label).join(", ")}. Add them only if you have really used them, ideally with a project that shows it.`);
+  }
+  if (!listed.length && !missing.length) {
+    tips.push("Every skill the post asks for is shown in your work or projects. Put the strongest matches near the top.");
+  }
+  return tips;
+}
+
+/**
+ * Remove phone numbers and email addresses from résumé text, for sharing.
+ *
+ * :param text: The résumé text.
+ * :return: {text, removed} where removed counts what was taken out.
+ */
+export function stripContacts(text) {
+  let removed = 0;
+  const out = String(text || "")
+    .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, () => { removed += 1; return "[email removed]"; })
+    .replace(/(?<![\d-])\+?\d[\d\s().-]{7,}\d(?![\d-])/g, (match) => {
+      const digits = match.replace(/\D/g, "");
+      if (digits.length < 9 || /^(19|20)\d{2}\D*(19|20)\d{2}$/.test(match.trim())) return match;
+      removed += 1;
+      return "[phone removed]";
+    });
+  return { text: out, removed };
+}

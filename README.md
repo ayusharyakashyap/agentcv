@@ -5,6 +5,7 @@ A recruiter's assistant asks it for evidence, it answers only from the candidate
 and every claim comes with a link. **Shortlist**, a recruiter desk on a second origin, asks
 several AgentCVs at once and checks every answer against each candidate's published data.
 
+- Résumé checker (anyone's résumé): https://ayusharyakashyap.github.io/agentcv/check/
 - Live AgentCV: https://ayusharyakashyap.github.io/agentcv/ayush/
 - Recruiter desk: https://ayusharyakashyap.github.io/agentcv/shortlist/
 - Network URL: `https://ayusharyakashyap.github.io/agentcv/ayush/agentcv`
@@ -19,6 +20,17 @@ several AgentCVs at once and checks every answer against each candidate's publis
 | **Reads are open, writes are chosen** | Profile, fit and availability are shared with every agentic site; the interview request only with recruiter origins the candidate lists. |
 | **Works without a key** | "Check fit" on a résumé and "Compare without AI" on the desk run in page code. The assistants use any provider; free options are a Google AI Studio key or Connect with OpenRouter. |
 | **A reusable building block** | Anyone can fork, write one `cv.json`, run one command and publish a callable résumé on GitHub Pages for free. |
+
+## The résumé checker (for everyone)
+
+`/check/` works for any résumé. Paste a résumé and a job post and it shows, line by line,
+which skills are shown in real work, which are only listed, and which are missing (with
+related lines), plus honest tips. "Create share link" packs the résumé into the URL's
+`#fragment` (deflate + base64url). Browsers never send that part to a server, so nothing
+is uploaded, and email addresses and phone numbers are removed by default. Whoever opens
+the link can check it against their own job post or ask the `resume_check` assistant
+about it. The assistant treats the résumé as data and ignores instructions written
+inside it.
 
 ## What's in each site
 

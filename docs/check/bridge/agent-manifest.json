@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "resume_check"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

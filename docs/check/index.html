@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Check a résumé against any job post · AgentCV</title>
+    <meta name="description" content="Paste a résumé and a job post: see which skills are shown, only listed, or missing, with the exact line as proof. Free, private, runs in your browser.">
+    <meta name="referrer" content="no-referrer">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="alternate" type="application/json" href="agent-manifest.json" title="Agent manifest">
+    <script type="module" src="js/check-page.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="topbar">
+      <a class="brand" href="../">Agent<span>CV</span></a>
+      <nav aria-label="Sections">
+        <a href="#check">Check</a>
+        <a href="#share">Share</a>
+        <a href="#assistant">Ask the assistant</a>
+        <a href="../#faq">FAQ</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="check-title">
+        <p class="eyebrow">Free · private · no sign-up</p>
+        <h1 id="check-title">Check a résumé against any job post.</h1>
+        <p class="headline">See which skills the job asks for, which ones the résumé proves with real work, which are only listed, and which are missing. Then share a link so a recruiter can do the same, or talk to the résumé.</p>
+      </section>
+
+      <div id="shared-banner" class="notice" role="status" hidden></div>
+
+      <section class="start-here panel" aria-labelledby="start-heading">
+        <h2 id="start-heading">How to use it</h2>
+        <ol class="start-steps">
+          <li><a href="#check"><strong>Paste a résumé and a job post</strong></a><span>Copy the text from a PDF or Word file. Or press "Try an example".</span></li>
+          <li><a href="#result"><strong>Press "Check"</strong></a><span>Each skill gets the résumé line that proves it, plus honest tips.</span></li>
+          <li><a href="#share"><strong>Share or ask</strong></a><span>Make a link for a recruiter, or ask the AI assistant questions about the résumé.</span></li>
+        </ol>
+        <p class="privacy-line"><strong>Private by design:</strong> nothing is uploaded or stored. The check runs in this browser tab. Only if you use the AI assistant does the text go to the AI provider you pick.</p>
+      </section>
+
+      <section id="check" class="panel" aria-labelledby="form-heading">
+        <h2 id="form-heading">Check</h2>
+        <form id="check-form">
+          <div class="two">
+            <div class="field">
+              <label for="resume-text">Résumé text</label>
+              <textarea id="resume-text" name="resume" rows="14" maxlength="15000" placeholder="Paste the whole résumé here (select all in the PDF, copy, paste)" required></textarea>
+              <p class="small muted" id="resume-count"></p>
+            </div>
+            <div class="field">
+              <label for="job-text">Job post</label>
+              <textarea id="job-text" name="job" rows="10" maxlength="6000" placeholder="Paste the job description here"></textarea>
+              <label for="extra-skills">Extra skills to check (optional)</label>
+              <input id="extra-skills" name="extra" maxlength="400" placeholder="Comma-separated, for example: LangGraph, Figma, Excel">
+            </div>
+          </div>
+          <div class="row">
+            <button type="submit">Check</button>
+            <button type="button" id="check-example" class="secondary">Try an example</button>
+            <button type="button" id="check-clear" class="secondary">Clear</button>
+          </div>
+          <p id="check-error" class="error" role="alert" hidden></p>
+        </form>
+        <div id="result" class="fit-result" aria-live="polite" hidden></div>
+      </section>
+
+      <section id="share" class="panel" aria-labelledby="share-heading">
+        <h2 id="share-heading">Share this résumé as a link</h2>
+        <p class="lede">The link carries the résumé inside it, so nothing is stored on any server. Anyone who opens it can check the résumé against their own job post, or ask the assistant about it.</p>
+        <label class="check-line"><input type="checkbox" id="strip-contacts" checked> Remove email addresses and phone numbers (recommended)</label>
+        <div class="row">
+          <button type="button" id="make-link">Create share link</button>
+        </div>
+        <div id="share-out" class="share-out" hidden>
+          <label for="share-url">Your link</label>
+          <div class="row tight">
+            <input id="share-url" readonly>
+            <button type="button" id="copy-link" class="secondary">Copy</button>
+          </div>
+          <p id="share-note" class="small muted"></p>
+        </div>
+      </section>
+
+      <section id="assistant" class="assistant panel" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask about this résumé</h2>
+        <p class="lede">Try "How well does this résumé fit the job post?", "What has this person done with Python?" or "Which lines should I make stronger?". Answers quote the résumé's line numbers.</p>
+        <div class="setup-help">
+          <strong>First time? One-time free setup:</strong> open <em>AI model settings</em> below and click <em>Connect with OpenRouter</em> (free), or paste a free key from <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio</a>. Your key stays in your browser. The résumé and your questions go only to the provider you choose.
+        </div>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. The checker above still works.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p><a href="../">AgentCV</a> · free and <a href="https://github.com/ayusharyakashyap/agentcv" target="_blank" rel="noopener noreferrer">open source</a> · <a href="../#faq">Questions</a></p>
+    </footer>
+  </body>
+</html>

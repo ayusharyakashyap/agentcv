@@ -78,6 +78,32 @@ export const SKILLS = [
   { id: "networking", label: "Networking (WAN)", group: "Cloud", aliases: ["networking", "wan", "network engineering", "network changes", "telemetry"] },
   { id: "devops", label: "DevOps and CI/CD", group: "Cloud", aliases: ["devops", "ci/cd", "cicd", "github actions", "nginx", "pm2"] },
 
+  // Broader skills, so the résumé checker works for more than AI roles
+  { id: "excel", label: "Excel", group: "Data", aliases: ["excel", "microsoft excel", "spreadsheets", "vlookup", "pivot tables"] },
+  { id: "bi", label: "BI dashboards", group: "Data", aliases: ["power bi", "powerbi", "tableau", "looker", "metabase", "bi dashboards", "dashboards", "dashboard"] },
+  { id: "data_analysis", label: "Data analysis", group: "Data", aliases: ["data analysis", "data analytics", "analytics", "data analyst", "a/b testing", "ab testing"] },
+  { id: "spark", label: "Spark / big data", group: "Data", aliases: ["spark", "pyspark", "hadoop", "databricks", "big data", "kafka", "airflow"] },
+  { id: "html_css", label: "HTML and CSS", group: "Web", aliases: ["html", "css", "html5", "css3", "tailwind", "sass"] },
+  { id: "angular_vue", label: "Angular / Vue", group: "Web", aliases: ["angular", "vue", "vue.js", "vuejs", "svelte"] },
+  { id: "ios", label: "iOS (Swift)", group: "Web", aliases: ["ios", "swift", "swiftui", "xcode"] },
+  { id: "flutter", label: "Flutter / React Native", group: "Web", aliases: ["flutter", "dart", "react native"] },
+  { id: "csharp", label: "C# / .NET", group: "Languages", aliases: ["c#", ".net", "dotnet", "asp.net"] },
+  { id: "php", label: "PHP", group: "Languages", aliases: ["php", "laravel"] },
+  { id: "spring", label: "Spring Boot", group: "Web", aliases: ["spring boot", "springboot", "spring framework"] },
+  { id: "graphql", label: "GraphQL", group: "Web", aliases: ["graphql", "apollo"] },
+  { id: "git", label: "Git", group: "Cloud", aliases: ["git", "github", "gitlab", "version control"] },
+  { id: "linux", label: "Linux", group: "Cloud", aliases: ["linux", "unix", "bash", "shell scripting"] },
+  { id: "terraform", label: "Infrastructure as code", group: "Cloud", aliases: ["terraform", "infrastructure as code", "iac", "cloudformation", "ansible"] },
+  { id: "microservices", label: "Microservices", group: "Cloud", aliases: ["microservices", "microservice", "distributed systems", "system design"] },
+  { id: "mlops", label: "MLOps", group: "ML", aliases: ["mlops", "mlflow", "model deployment", "kubeflow", "sagemaker"] },
+  { id: "llm_finetuning", label: "LLM fine-tuning", group: "AI", aliases: ["fine-tuning", "fine tuning", "finetuning", "lora", "peft", "hugging face", "huggingface", "transformers"] },
+  { id: "project_management", label: "Project management", group: "Practice", aliases: ["project management", "jira", "stakeholder management", "roadmap", "roadmaps"] },
+  { id: "agile", label: "Agile / Scrum", group: "Practice", aliases: ["agile", "scrum", "kanban", "sprint planning"] },
+  { id: "product_management", label: "Product management", group: "Practice", aliases: ["product management", "product manager", "product roadmap", "user research", "prd"] },
+  { id: "marketing", label: "Digital marketing", group: "Practice", aliases: ["digital marketing", "seo", "google ads", "content marketing", "social media marketing", "growth marketing"] },
+  { id: "sales", label: "Sales and CRM", group: "Practice", aliases: ["sales", "crm", "salesforce", "hubspot", "business development", "lead generation"] },
+  { id: "consulting", label: "Consulting", group: "Practice", aliases: ["consulting", "consultant", "client engagement"] },
+
   // Ways of working
   { id: "research", label: "Research", group: "Practice", aliases: ["research", "research engineer", "publications", "research paper"] },
   { id: "teaching", label: "Teaching and mentoring", group: "Practice", aliases: ["teaching", "teaching assistant", "mentoring", "mentorship"] },
@@ -94,6 +120,21 @@ const BY_ID = new Map(SKILLS.map((skill) => [skill.id, skill]));
  * :param text: Any text.
  * :return: The text with regex metacharacters escaped.
  */
+/**
+ * Skills that are evidence of a broader skill. Used only to show "related" lines in the
+ * résumé checker; a related line never counts as the skill itself.
+ */
+export const RELATED = {
+  ml: ["sklearn", "xgboost", "deep_learning", "nlp", "computer_vision", "recommenders", "mlops", "anomaly_detection"],
+  deep_learning: ["computer_vision", "llm_finetuning"],
+  llms: ["llm_agents", "rag", "llm_finetuning", "prompt_engineering"],
+  data_analysis: ["pandas", "sql", "bi", "excel", "statistics"],
+  devops: ["docker", "kubernetes", "terraform"],
+  security: ["ai_security", "fuzzing"],
+  rest_api: ["fastapi", "flask", "nodejs", "spring", "graphql"],
+  javascript: ["typescript", "react", "nodejs", "angular_vue"],
+};
+
 export function escapeRegex(text) {
   return text.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&");
 }
